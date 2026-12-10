@@ -1,0 +1,487 @@
+{
+  "@context": {
+    "local": "https://github.com/Simulation-Benchmarks/rotating-cylinders/",
+    "@vocab": "http://w3id.org/nfdi4ing/metadata4ing#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "schema": "http://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "m4i": "http://w3id.org/nfdi4ing/metadata4ing#",
+    "mathmod": "https://mardi4nfdi.github.io/MathModDB/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "obo": "http://purl.obolibrary.org/obo/",
+    "wd": "http://www.wikidata.org/entity/",
+    "unit": "http://qudt.org/vocab/unit/",
+    "quantitykind": "http://qudt.org/vocab/quantitykind/",
+    "sio": "http://semanticscience.org/resource/",
+    "label": {
+      "@id": "rdfs:label"
+    },
+    "Field": {
+      "@id": "cr:Field"
+    },
+    "file object": {
+      "@id": "cr:FileObject"
+    },
+    "method": {
+      "@id": "m4i:Method"
+    },
+    "numerical variable": {
+      "@id": "m4i:NumericalVariable"
+    },
+    "numerical parameter": {
+      "@id": "m4i:NumericalParameter"
+    },
+    "text parameter": {
+      "@id": "m4i:TextParameter"
+    },
+    "processing step": {
+      "@id": "m4i:ProcessingStep"
+    },
+    "tool": {
+      "@id": "m4i:Tool"
+    },
+    "has numerical value": {
+      "@id": "m4i:hasNumericalValue"
+    },
+    "has string value": {
+      "@id": "m4i:hasStringValue"
+    },
+    "has unit": {
+      "@id": "m4i:hasUnit"
+    },
+    "has quantity kind": {
+      "@id": "m4i:hasKindOfQuantity"
+    },
+    "has part": {
+      "@id": "obo:BFO_0000051"
+    },
+    "has input": {
+      "@id": "obo:RO_0002233"
+    },
+    "has output": {
+      "@id": "obo:RO_0002234"
+    },
+    "has employed tool": {
+      "@id": "m4i:hasEmployedTool"
+    },
+    "has configuration": {
+      "@id": "m4i:usesConfiguration"
+    },
+    "has parameter set": {
+      "@id": "m4i:hasParameterSet"
+    },
+    "evaluates": {
+      "@id": "m4i:evaluates"
+    },
+    "investigates": {
+      "@id": "m4i:investigates"
+    },
+    "uses": {
+      "@id": "wd:P2283"
+    },
+    "describedAsDocumentedBy": {
+      "@id": "mathmod:P104"
+    },
+    "extract": {
+      "@id": "cr:extract"
+    },
+    "jsonPath": {
+      "@id": "cr:jsonPath"
+    },
+    "source": {
+      "@id": "cr:source"
+    },
+    "represents": {
+      "@id": "sio:SIO_000210"
+    },
+    "identifier": {
+      "@id": "m4i:identifier"
+    },
+    "dataType": {
+      "@id": "m4i:dataType"
+    },
+    "name": {
+      "@id": "schema:name"
+    },
+    "description": {
+      "@id": "schema:description"
+    },
+    "datePublished": {
+      "@id": "schema:datePublished"
+    },
+    "license": {
+      "@id": "schema:license"
+    },
+    "hasPart": {
+      "@id": "schema:hasPart"
+    },
+    "about": {
+      "@id": "schema:about"
+    },
+    "conformsTo": {
+      "@id": "dcterms:conformsTo"
+    },
+    "author": {
+      "@id": "schema:author"
+    },
+    "publisher": {
+      "@id": "schema:publisher"
+    },
+    "codeRepository": {
+      "@id": "schema:codeRepository"
+    },
+    "softwareRequirements": {
+      "@id": "schema:softwareRequirements"
+    },
+    "platformMetadata": {
+      "@id": "https://github.com/Simulation-Benchmarks/benchmantic/blob/ui_metadata/metadata/platform_schema.yaml#platformMetadata",
+      "@type": "@json"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "./",
+      "@type": "schema:Dataset",
+      "name": "rotating cylinders",
+      "description": "Test problem for the (Navier-) Stokes model in the annulus between\n       two independently rotating, concentric cylinders (Taylor-Couette flow)\n\nBenchmark case from\n  Taylor, G. I. (1923) Stability of a Viscous Liquid Contained between\n  Two Rotating Cylinders. Philosophical Transactions of the Royal Society A,\n  223, 289-343. https://doi.org/10.1098/rsta.1923.0008",
+      "publisher": {
+        "@id": "local:publisher_DuMux_Project_contributors"
+      },
+      "author": {
+        "@id": "local:author_DuMux_Project_contributors"
+      },
+      "schema:isPartOf": {
+        "@id": "minimal-configurations.json"
+      },
+      "platformMetadata": {
+        "schemaVersion": "0.1.0",
+        "schema": "https://github.com/Simulation-Benchmarks/benchmantic/blob/ui_metadata/metadata/platform_schema.yaml",
+        "isBasedOn": {
+          "benchmark": "minimal-configurations.json",
+          "sourceHash": "sha256:bca4bba2ade7668a9d3f4eb72306246d541daf3efb2138467abd97880cd5f8ef"
+        },
+        "benchmark": {
+          "title": "rotating cylinders",
+          "version": "1.0.0",
+          "summary": "Test problem for the (Navier-) Stokes model in the annulus between\ntwo independently rotating, concentric cylinders (Taylor-Couette flow)",
+          "source_description": "Test problem for the (Navier-) Stokes model in the annulus between\ntwo independently rotating, concentric cylinders (Taylor-Couette flow)\n\nBenchmark case from\nTaylor, G. I. (1923) Stability of a Viscous Liquid Contained between\nTwo Rotating Cylinders. Philosophical Transactions of the Royal Society A,\n223, 289-343. https://doi.org/10.1098/rsta.1923.0008",
+          "alternative_names": [
+            "Taylor-Couette flow",
+            "Circular Couette flow",
+            "Flow between rotating cylinders",
+            "Couette flow between concentric cylinders"
+          ],
+          "vv_type": "verification",
+          "research_field": "Fluid mechanics",
+          "governing_equations": "Incompressible Navier-Stokes equations (single-phase, with inertia terms)",
+          "regime": [
+            "Laminar",
+            "Steady state",
+            "Incompressible"
+          ],
+          "dimension": "2D",
+          "study_type": [
+            "Mesh convergence",
+            "Verification against analytical solution"
+          ],
+          "keywords": [
+            "Taylor-Couette flow",
+            "rotating cylinders",
+            "Navier-Stokes",
+            "Stokes",
+            "annulus",
+            "analytical solution",
+            "mesh convergence",
+            "finite volume",
+            "free flow"
+          ],
+          "research_problem": {
+            "label": "Taylor–Couette flow",
+            "id": "https://portal.mardi4nfdi.de/entity/Q6830614"
+          },
+          "mathematical_model": {
+            "label": "Taylor–Couette model",
+            "id": "https://portal.mardi4nfdi.de/entity/Q6830616"
+          },
+          "reference_solution": "Analytical solution (Taylor-Couette flow between rotating cylinders)",
+          "reference_equations": "u_\\theta(r) = A r + \\frac{B}{r},\\quad p(r) = \\frac{1}{2}A^2 r^2 + 2AB\\ln r - \\frac{B^2}{2 r^2},\\quad A = \\frac{\\omega_2 r_2^2 - \\omega_1 r_1^2}{r_2^2 - r_1^2},\\quad B = \\frac{(\\omega_1-\\omega_2) r_1^2 r_2^2}{r_2^2 - r_1^2}",
+          "domain": "Annulus between r = 1 m and r = 2 m, full 360 degrees.",
+          "geometry_figure": "‹Geometry figure (file in the crate)›",
+          "boundary_conditions": [
+            {
+              "boundary": "Inner cylinder (r = 1 m)",
+              "condition": "Dirichlet (velocity)",
+              "value": "Analytical velocity, rigid rotation with omega = 100 rad/s"
+            },
+            {
+              "boundary": "Outer cylinder (r = 2 m)",
+              "condition": "Dirichlet (velocity)",
+              "value": "Analytical velocity, omega = 0 rad/s (no-slip, at rest)"
+            },
+            {
+              "boundary": "All boundaries (mass balance)",
+              "condition": "Neumann",
+              "value": "Mass flux from the boundary velocity (zero net flux through the walls)"
+            }
+          ],
+          "model_parameters": [
+            {
+              "name": "inner_radius",
+              "unit": "unit:M",
+              "description": "",
+              "value": 1.0
+            },
+            {
+              "name": "outer_radius",
+              "unit": "unit:M",
+              "description": "",
+              "value": 2.0
+            },
+            {
+              "name": "mesh_grading",
+              "unit": "unit:UNITLESS",
+              "quantity_kind": "http://qudt.org/vocab/quantitykind/Count",
+              "description": "",
+              "value": 1.1
+            },
+            {
+              "name": "angular_velocity_inner_cylinder",
+              "unit": "unit:RAD-PER-SEC",
+              "description": "",
+              "value": 100
+            },
+            {
+              "name": "angular_velocity_outer_cylinder",
+              "unit": "unit:RAD-PER-SEC",
+              "description": "",
+              "value": 0
+            }
+          ],
+          "derived_quantities": [
+            {
+              "name": "Reynolds number (inner cylinder, omega1*r1*(r2-r1)*rho/mu)",
+              "value": "100"
+            },
+            {
+              "name": "Inner wall speed",
+              "value": "100 m/s"
+            },
+            {
+              "name": "Radius ratio r1/r2",
+              "value": "0.5"
+            },
+            {
+              "name": "Coefficient A",
+              "value": "-33.33 1/s"
+            },
+            {
+              "name": "Coefficient B",
+              "value": "133.33 m^2/s"
+            }
+          ],
+          "numerical_parameters": [
+            {
+              "name": "cells_radial",
+              "unit": "unit:UNITLESS",
+              "quantity_kind": "http://qudt.org/vocab/quantitykind/Count",
+              "description": "",
+              "values": [
+                20,
+                40,
+                80
+              ]
+            },
+            {
+              "name": "cells_angular",
+              "unit": "unit:UNITLESS",
+              "quantity_kind": "http://qudt.org/vocab/quantitykind/Count",
+              "description": "",
+              "values": [
+                80,
+                160,
+                320
+              ]
+            }
+          ],
+          "configurations": [
+            {
+              "id": "100_0_20_80",
+              "label": "20 cells radial, 80 cells angular"
+            },
+            {
+              "id": "100_0_40_160",
+              "label": "40 cells radial, 160 cells angular"
+            },
+            {
+              "id": "100_0_80_320",
+              "label": "80 cells radial, 320 cells angular"
+            }
+          ],
+          "metrics": [
+            {
+              "name": "l2_error_pressure_rel",
+              "unit": "unit:UNITLESS",
+              "quantity_kind": "http://qudt.org/vocab/quantitykind/Count",
+              "description": "Taken from the reference benchmark.",
+              "formula": "\\frac{\\lVert p_h - p \\rVert_{L^2(\\Omega)}}{\\lVert p \\rVert_{L^2(\\Omega)}}",
+              "ideal_value": "0"
+            },
+            {
+              "name": "l2_error_velocity_rel",
+              "unit": "unit:UNITLESS",
+              "quantity_kind": "http://qudt.org/vocab/quantitykind/Count",
+              "description": "Taken from the reference benchmark.",
+              "formula": "\\frac{\\lVert \\mathbf{u}_h - \\mathbf{u} \\rVert_{L^2(\\Omega)}}{\\lVert \\mathbf{u} \\rVert_{L^2(\\Omega)}}",
+              "ideal_value": "0"
+            }
+          ],
+          "error_notes": "Relative L2 norm over the whole domain using element quadrature of order 3, compared with the analytical solution; the numerical pressure is shifted so it matches the exact pressure at the first cell centre.",
+          "plot_defaults": {
+            "x_options": [
+              "cells_radial",
+              "cells_angular"
+            ],
+            "y_options": [
+              "l2_error_pressure_rel",
+              "l2_error_velocity_rel"
+            ],
+            "x_scale": "log",
+            "y_scale": "log"
+          },
+          "authors": [
+            {
+              "name": "DuMux Project contributors"
+            }
+          ],
+          "license": "GPL-3.0-or-later",
+          "repository": "‹Benchmark repository›",
+          "doi": "‹DOI›",
+          "_sources": {
+            "title": "config",
+            "version": "description",
+            "summary": "config",
+            "source_description": "description",
+            "alternative_names": "llm",
+            "vv_type": "llm",
+            "research_field": "llm",
+            "governing_equations": "llm",
+            "regime": "llm",
+            "dimension": "llm",
+            "study_type": "llm",
+            "keywords": "config",
+            "research_problem": "description",
+            "mathematical_model": "description",
+            "reference_solution": "llm",
+            "reference_equations": "human",
+            "domain": "human",
+            "geometry_figure": "human",
+            "boundary_conditions": "llm",
+            "model_parameters": "description",
+            "derived_quantities": "human",
+            "numerical_parameters": "description",
+            "configurations": "description",
+            "metrics": "description",
+            "error_notes": "human",
+            "plot_defaults": "description",
+            "authors": "config",
+            "license": "description",
+            "repository": "config",
+            "doi": "human"
+          },
+          "_ai": {
+            "alternative_names": {
+              "confidence": 0.8,
+              "explanation": "Standard alternative names for flow in an annulus between rotating concentric cylinders."
+            },
+            "vv_type": {
+              "confidence": 0.95,
+              "explanation": "Numerical results are compared with the analytical Taylor-Couette solution in main.cc."
+            },
+            "research_field": {
+              "confidence": 0.95,
+              "explanation": "Free-flow (Navier-Stokes) problem."
+            },
+            "governing_equations": {
+              "confidence": 0.85,
+              "explanation": "Navier-Stokes momentum and mass models with EnableInertiaTerms = true."
+            },
+            "regime": {
+              "confidence": 0.8,
+              "explanation": "Steady Newton solve; Re = 100 (rho=1, mu=1, Omega r^2/nu) is laminar and stable."
+            },
+            "dimension": {
+              "confidence": 0.98,
+              "explanation": "Dune::UGGrid<2> annulus grid."
+            },
+            "study_type": {
+              "confidence": 0.85,
+              "explanation": "Three mesh refinements with errors against the exact solution."
+            },
+            "keywords": {
+              "confidence": 0.7,
+              "explanation": "Derived from the problem description."
+            },
+            "reference_solution": {
+              "confidence": 0.95,
+              "explanation": "analyticalSolution in problem.hh provides velocity and pressure."
+            },
+            "reference_equations": {
+              "confidence": 0.85,
+              "explanation": "Matches the coefficients a, b and pressure in problem.hh (density 1)."
+            },
+            "domain": {
+              "confidence": 0.95,
+              "explanation": "Grid.Radial0 = 1.0 1.5 2.0 and Angular1 = 0 360."
+            },
+            "boundary_conditions": {
+              "confidence": 0.8,
+              "explanation": "Momentum uses setAllDirichlet with the analytical solution; mass uses Neumann flux."
+            },
+            "derived_quantities": {
+              "confidence": 0.75,
+              "explanation": "Computed from the analytical formulas with r1=1, r2=2, omega1=100, omega2=0."
+            },
+            "metrics": {
+              "confidence": 0.9,
+              "explanation": "Matches the relative L2 error computation in main.cc."
+            },
+            "error_notes": {
+              "confidence": 0.9,
+              "explanation": "From the error loop and pressure shift in main.cc."
+            }
+          }
+        },
+        "runFields": [
+          "published",
+          "branch",
+          "computed_on",
+          "submitted_by",
+          "orcid",
+          "relation_to_software",
+          "computing_time_finest",
+          "remarks",
+          "provenance_record"
+        ],
+        "scope": "benchmark",
+        "implementationFiles": {
+          "dumux": "dumux/rotating_cylinders_dumux_metadata.jsonld"
+        }
+      }
+    },
+    {
+      "@id": "local:publisher_DuMux_Project_contributors",
+      "@type": "schema:Organization",
+      "name": "DuMux Project contributors",
+      "schema:url": "https://git.iws.uni-stuttgart.de",
+      "schema:disambiguatingDescription": "URL automatically inferred from the repository's hosting domain -- please verify."
+    },
+    {
+      "@id": "local:author_DuMux_Project_contributors",
+      "@type": "schema:Organization",
+      "name": "DuMux Project contributors",
+      "schema:url": "https://git.iws.uni-stuttgart.de"
+    }
+  ]
+}
