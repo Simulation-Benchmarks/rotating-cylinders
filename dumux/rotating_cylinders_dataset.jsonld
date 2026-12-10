@@ -1,0 +1,255 @@
+{
+  "@context": {
+    "local": "https://github.com/Simulation-Benchmarks/rotating-cylinders/",
+    "@vocab": "http://w3id.org/nfdi4ing/metadata4ing#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "schema": "http://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "m4i": "http://w3id.org/nfdi4ing/metadata4ing#",
+    "mathmod": "https://mardi4nfdi.github.io/MathModDB/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "obo": "http://purl.obolibrary.org/obo/",
+    "wd": "http://www.wikidata.org/entity/",
+    "unit": "http://qudt.org/vocab/unit/",
+    "quantitykind": "http://qudt.org/vocab/quantitykind/",
+    "sio": "http://semanticscience.org/resource/",
+    "label": {
+      "@id": "rdfs:label"
+    },
+    "Field": {
+      "@id": "cr:Field"
+    },
+    "file object": {
+      "@id": "cr:FileObject"
+    },
+    "method": {
+      "@id": "m4i:Method"
+    },
+    "numerical variable": {
+      "@id": "m4i:NumericalVariable"
+    },
+    "numerical parameter": {
+      "@id": "m4i:NumericalParameter"
+    },
+    "text parameter": {
+      "@id": "m4i:TextParameter"
+    },
+    "processing step": {
+      "@id": "m4i:ProcessingStep"
+    },
+    "tool": {
+      "@id": "m4i:Tool"
+    },
+    "has numerical value": {
+      "@id": "m4i:hasNumericalValue"
+    },
+    "has string value": {
+      "@id": "m4i:hasStringValue"
+    },
+    "has unit": {
+      "@id": "m4i:hasUnit"
+    },
+    "has quantity kind": {
+      "@id": "m4i:hasKindOfQuantity"
+    },
+    "has part": {
+      "@id": "obo:BFO_0000051"
+    },
+    "has input": {
+      "@id": "obo:RO_0002233"
+    },
+    "has output": {
+      "@id": "obo:RO_0002234"
+    },
+    "has employed tool": {
+      "@id": "m4i:hasEmployedTool"
+    },
+    "has configuration": {
+      "@id": "m4i:usesConfiguration"
+    },
+    "has parameter set": {
+      "@id": "m4i:hasParameterSet"
+    },
+    "evaluates": {
+      "@id": "m4i:evaluates"
+    },
+    "investigates": {
+      "@id": "m4i:investigates"
+    },
+    "uses": {
+      "@id": "wd:P2283"
+    },
+    "describedAsDocumentedBy": {
+      "@id": "mathmod:P104"
+    },
+    "extract": {
+      "@id": "cr:extract"
+    },
+    "jsonPath": {
+      "@id": "cr:jsonPath"
+    },
+    "source": {
+      "@id": "cr:source"
+    },
+    "represents": {
+      "@id": "sio:SIO_000210"
+    },
+    "identifier": {
+      "@id": "m4i:identifier"
+    },
+    "dataType": {
+      "@id": "m4i:dataType"
+    },
+    "name": {
+      "@id": "schema:name"
+    },
+    "description": {
+      "@id": "schema:description"
+    },
+    "datePublished": {
+      "@id": "schema:datePublished"
+    },
+    "license": {
+      "@id": "schema:license"
+    },
+    "hasPart": {
+      "@id": "schema:hasPart"
+    },
+    "about": {
+      "@id": "schema:about"
+    },
+    "conformsTo": {
+      "@id": "dcterms:conformsTo"
+    },
+    "author": {
+      "@id": "schema:author"
+    },
+    "publisher": {
+      "@id": "schema:publisher"
+    },
+    "codeRepository": {
+      "@id": "schema:codeRepository"
+    },
+    "softwareRequirements": {
+      "@id": "schema:softwareRequirements"
+    },
+    "platformMetadata": {
+      "@id": "https://github.com/Simulation-Benchmarks/benchmantic/blob/ui_metadata/metadata/platform_schema.yaml#platformMetadata",
+      "@type": "@json"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "./",
+      "@type": "schema:Dataset",
+      "name": "rotating cylinders -- DuMux",
+      "schema:isPartOf": {
+        "@id": "benchmark/1.0.0/minimal-configurations.json"
+      },
+      "schema:softwareRequirements": [
+        "dune-istl@21c67275b17e (origin/releases/2.10, 2025-02-03 09:13:05 +0000)",
+        "dune-grid@954436b88247 (origin/releases/2.10, 2024-10-22 15:31:40 +0000)",
+        "dune-localfunctions@ddbf693b5f9c (origin/releases/2.10, 2025-06-27 05:40:52 +0000)",
+        "dune-geometry@5673e95ac364 (origin/releases/2.10, 2024-09-04 16:39:39 +0200)",
+        "dune-uggrid@cf2513efb649 (origin/releases/2.10, 2024-09-05 08:40:59 +0200)",
+        "dune-common@fa09b5bd31ef (origin/releases/2.10, 2025-06-03 21:04:17 +0000)"
+      ],
+      "platformMetadata": {
+        "schemaVersion": "0.1.0",
+        "schema": "https://github.com/Simulation-Benchmarks/benchmantic/blob/ui_metadata/metadata/platform_schema.yaml",
+        "isBasedOn": {
+          "benchmark": "rotating_cylinders_benchmark.jsonld",
+          "sourceHash": "sha256:bca4bba2ade7668a9d3f4eb72306246d541daf3efb2138467abd97880cd5f8ef"
+        },
+        "scope": "implementation",
+        "implementations": {
+          "dumux": {
+            "software_name": "DuMux",
+            "software_version": "3.11",
+            "software_url": "https://dumux.org",
+            "software_repository": "https://git.iws.uni-stuttgart.de/dumux-repositories/dumux",
+            "language": "C++",
+            "container": "git.iws.uni-stuttgart.de:4567/benchmarks/rotating-cylinders:3.1",
+            "environment": "Docker container image (rotating-cylinders:3.1) with DUNE 2.10 modules (common, geometry, grid, istl, localfunctions, uggrid) and DuMux",
+            "workflow": "Snakemake · dumux/Snakefile",
+            "discretization": "Staggered-type coupled finite volume / control-volume finite element: face-centered diamond scheme for momentum and cell-centered TPFA finite volumes for mass",
+            "element_family": "Face-centered diamond CVFE (non-conforming P1-type) for velocity; cell-centered TPFA (piecewise constant) for pressure",
+            "cell_type": "Quadrilaterals (curved annulus sectors, cake grid with 2D UGGrid)",
+            "solver": "Newton (multidomain) with UMFPack direct linear solver by default; optional iterative GMRES with Stokes preconditioner",
+            "implementation_type": "core simulator",
+            "dependencies": [
+              "dune-istl@21c67275b17e (origin/releases/2.10, 2025-02-03 09:13:05 +0000)",
+              "dune-grid@954436b88247 (origin/releases/2.10, 2024-10-22 15:31:40 +0000)",
+              "dune-localfunctions@ddbf693b5f9c (origin/releases/2.10, 2025-06-27 05:40:52 +0000)",
+              "dune-geometry@5673e95ac364 (origin/releases/2.10, 2024-09-04 16:39:39 +0200)",
+              "dune-uggrid@cf2513efb649 (origin/releases/2.10, 2024-09-05 08:40:59 +0200)",
+              "dune-common@fa09b5bd31ef (origin/releases/2.10, 2025-06-03 21:04:17 +0000)"
+            ],
+            "input_mapping": "rotating_cylinders_mapping.json",
+            "_sources": {
+              "software_name": "config",
+              "software_version": "config",
+              "software_url": "config",
+              "software_repository": "human",
+              "language": "llm",
+              "container": "config",
+              "environment": "llm",
+              "workflow": "description",
+              "discretization": "llm",
+              "element_family": "llm",
+              "cell_type": "llm",
+              "solver": "llm",
+              "implementation_type": "human",
+              "dependencies": "dataset",
+              "input_mapping": "description"
+            },
+            "_ai": {
+              "software_version": {
+                "confidence": 0.4,
+                "explanation": "Dependencies are DUNE 2.10 and the freeflow CVFE models are recent; the exact DuMux version is not stated, so this is a guess."
+              },
+              "software_url": {
+                "confidence": 0.95,
+                "explanation": "Official DuMux website."
+              },
+              "software_repository": {
+                "confidence": 0.95,
+                "explanation": "Official DuMux repository."
+              },
+              "language": {
+                "confidence": 0.95,
+                "explanation": "main.cc, problem.hh and properties.hh are C++ (post-processing in Python)."
+              },
+              "environment": {
+                "confidence": 0.8,
+                "explanation": "Container and dependency list given in the implementation metadata."
+              },
+              "discretization": {
+                "confidence": 0.85,
+                "explanation": "Type tags RotatingCylindersTestMomentumDiamond and RotatingCylindersTestMassTpfa."
+              },
+              "element_family": {
+                "confidence": 0.8,
+                "explanation": "FaceCenteredDiamondModel with CCTpfaModel in properties.hh."
+              },
+              "cell_type": {
+                "confidence": 0.6,
+                "explanation": "CakeGridManager with UGGrid<2> and cells in radial and angular directions; cell shape is assumed quadrilateral."
+              },
+              "solver": {
+                "confidence": 0.8,
+                "explanation": "main.cc uses UMFPackIstlSolver unless LinearSolver.UseIterativeSolver is set."
+              },
+              "implementation_type": {
+                "confidence": 0.6,
+                "explanation": "The test lives in DuMux's test suite (test_ff_navierstokes_rotatingcylinders in CMake) with reference files in the DuMux tree."
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
