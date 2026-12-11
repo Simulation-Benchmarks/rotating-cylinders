@@ -13,3 +13,11 @@ __pycache__/
 *.pyc
 # Auto-generated notebook (build artifact, see docs/notebook-pipeline.md)
 notebooks/benchmark-results.ipynb
+# benchmantic: answers and caches it keeps next to an implementation
+.benchmantic/
+.benchmantic_outputs.json
+.benchmantic_run.json
+.parameter_mapping_cache.json
+.parameter_metadata_cache.json
+.metric_metadata_cache.json
+.semantic_links_cache.json
