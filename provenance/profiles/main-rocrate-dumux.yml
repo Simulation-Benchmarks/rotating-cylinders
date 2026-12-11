@@ -10,3 +10,6 @@ software-version: "3.9"
 software-url: "https://zbmath.org/software/14293"
 crate-name: "rotating-cylinders provenance (DuMuX)"
 crate-description: "Provenance run of the rotating-cylinders benchmark using DuMuX"
+metadata-files:
+  - ../../benchmark/1.0.0/rotating_cylinders_metadata.jsonld
+  - ../../dumux/rotating_cylinders_dumux_metadata.jsonld
