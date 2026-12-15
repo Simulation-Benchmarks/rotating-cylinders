@@ -1,0 +1,752 @@
+{
+  "software": "OpenFOAM",
+  "reference": {
+    "file": "benchmark/1.0.0/minimal-configurations.json",
+    "label": "rotating cylinders",
+    "configurations": [
+      "100_0_20_80",
+      "100_0_40_160",
+      "100_0_80_320"
+    ]
+  },
+  "benchmark_parameters": {
+    "inner_radius": {
+      "unit": "unit:M",
+      "quantityKind": null
+    },
+    "outer_radius": {
+      "unit": "unit:M",
+      "quantityKind": null
+    },
+    "cells_radial": {
+      "unit": "unit:UNITLESS",
+      "quantityKind": "http://qudt.org/vocab/quantitykind/Count"
+    },
+    "cells_angular": {
+      "unit": "unit:UNITLESS",
+      "quantityKind": "http://qudt.org/vocab/quantitykind/Count"
+    },
+    "mesh_grading": {
+      "unit": "unit:UNITLESS",
+      "quantityKind": "http://qudt.org/vocab/quantitykind/Count"
+    },
+    "angular_velocity_inner_cylinder": {
+      "unit": "unit:RAD-PER-SEC",
+      "quantityKind": null
+    },
+    "angular_velocity_outer_cylinder": {
+      "unit": "unit:RAD-PER-SEC",
+      "quantityKind": null
+    }
+  },
+  "inputs": [
+    {
+      "input": "system/blockMeshDict.template:geom/r0",
+      "section": "system/blockMeshDict.template",
+      "key": "geom/r0",
+      "expression": "{inner_radius}",
+      "benchmark_parameters": [
+        "inner_radius"
+      ],
+      "placeholder": "r0",
+      "template_value": "{r0}",
+      "location": {
+        "file": "system/blockMeshDict.template",
+        "line": 21,
+        "column": 17,
+        "token_spans": [
+          [
+            17,
+            21
+          ]
+        ]
+      },
+      "confidence": 0.97,
+      "explanation": "Inner radius maps directly."
+    },
+    {
+      "input": "system/blockMeshDict.template:geom/r1",
+      "section": "system/blockMeshDict.template",
+      "key": "geom/r1",
+      "expression": "{outer_radius}",
+      "benchmark_parameters": [
+        "outer_radius"
+      ],
+      "placeholder": "r1",
+      "template_value": "{r1}",
+      "location": {
+        "file": "system/blockMeshDict.template",
+        "line": 22,
+        "column": 17,
+        "token_spans": [
+          [
+            17,
+            21
+          ]
+        ]
+      },
+      "confidence": 0.97,
+      "explanation": "Outer radius maps directly."
+    },
+    {
+      "input": "system/blockMeshDict.template:geom/nr",
+      "section": "system/blockMeshDict.template",
+      "key": "geom/nr",
+      "expression": "{cells_radial}",
+      "benchmark_parameters": [
+        "cells_radial"
+      ],
+      "placeholder": "nr",
+      "template_value": "{nr}",
+      "location": {
+        "file": "system/blockMeshDict.template",
+        "line": 24,
+        "column": 17,
+        "token_spans": [
+          [
+            17,
+            21
+          ]
+        ]
+      },
+      "confidence": 0.9,
+      "explanation": "Radial cell count per block."
+    },
+    {
+      "input": "system/blockMeshDict.template:geom/ntheta",
+      "section": "system/blockMeshDict.template",
+      "key": "geom/ntheta",
+      "expression": "{cells_angular // 4}",
+      "benchmark_parameters": [
+        "cells_angular"
+      ],
+      "placeholder": "ntheta",
+      "template_value": "{ntheta}",
+      "location": {
+        "file": "system/blockMeshDict.template",
+        "line": 25,
+        "column": 17,
+        "token_spans": [
+          [
+            17,
+            25
+          ]
+        ]
+      },
+      "confidence": 0.85,
+      "explanation": "Mesh has 4 azimuthal blocks, so the angular cells are split among them."
+    },
+    {
+      "input": "system/blockMeshDict.template:geom/g",
+      "section": "system/blockMeshDict.template",
+      "key": "geom/g",
+      "expression": "{mesh_grading}",
+      "benchmark_parameters": [
+        "mesh_grading"
+      ],
+      "placeholder": "g",
+      "template_value": "{g}",
+      "location": {
+        "file": "system/blockMeshDict.template",
+        "line": 27,
+        "column": 17,
+        "token_spans": [
+          [
+            17,
+            20
+          ]
+        ]
+      },
+      "confidence": 0.9,
+      "explanation": "Radial grading ratio."
+    },
+    {
+      "input": "system/controlDict:startTime",
+      "section": "system/controlDict",
+      "key": "startTime",
+      "expression": null,
+      "template_value": "0",
+      "location": {
+        "file": "system/controlDict",
+        "line": 22,
+        "column": 17,
+        "token_spans": [
+          [
+            17,
+            18
+          ]
+        ]
+      },
+      "confidence": 0.9,
+      "explanation": "Solver setting."
+    },
+    {
+      "input": "system/controlDict:endTime",
+      "section": "system/controlDict",
+      "key": "endTime",
+      "expression": null,
+      "template_value": "10000",
+      "location": {
+        "file": "system/controlDict",
+        "line": 26,
+        "column": 17,
+        "token_spans": [
+          [
+            17,
+            22
+          ]
+        ]
+      },
+      "confidence": 0.9,
+      "explanation": "Solver setting."
+    },
+    {
+      "input": "system/controlDict:deltaT",
+      "section": "system/controlDict",
+      "key": "deltaT",
+      "expression": null,
+      "template_value": "1",
+      "location": {
+        "file": "system/controlDict",
+        "line": 28,
+        "column": 17,
+        "token_spans": [
+          [
+            17,
+            18
+          ]
+        ]
+      },
+      "confidence": 0.9,
+      "explanation": "Solver setting."
+    },
+    {
+      "input": "system/controlDict:writeInterval",
+      "section": "system/controlDict",
+      "key": "writeInterval",
+      "expression": null,
+      "template_value": "10000",
+      "location": {
+        "file": "system/controlDict",
+        "line": 32,
+        "column": 17,
+        "token_spans": [
+          [
+            17,
+            22
+          ]
+        ]
+      },
+      "confidence": 0.9,
+      "explanation": "Output setting."
+    },
+    {
+      "input": "system/controlDict:purgeWrite",
+      "section": "system/controlDict",
+      "key": "purgeWrite",
+      "expression": null,
+      "template_value": "0",
+      "location": {
+        "file": "system/controlDict",
+        "line": 34,
+        "column": 17,
+        "token_spans": [
+          [
+            17,
+            18
+          ]
+        ]
+      },
+      "confidence": 0.95,
+      "explanation": "Output setting."
+    },
+    {
+      "input": "system/controlDict:writePrecision",
+      "section": "system/controlDict",
+      "key": "writePrecision",
+      "expression": null,
+      "template_value": "6",
+      "location": {
+        "file": "system/controlDict",
+        "line": 38,
+        "column": 17,
+        "token_spans": [
+          [
+            17,
+            18
+          ]
+        ]
+      },
+      "confidence": 0.95,
+      "explanation": "Output setting."
+    },
+    {
+      "input": "system/controlDict:timePrecision",
+      "section": "system/controlDict",
+      "key": "timePrecision",
+      "expression": null,
+      "template_value": "6",
+      "location": {
+        "file": "system/controlDict",
+        "line": 44,
+        "column": 17,
+        "token_spans": [
+          [
+            17,
+            18
+          ]
+        ]
+      },
+      "confidence": 0.95,
+      "explanation": "Output setting."
+    },
+    {
+      "input": "system/fvSolution:solvers/p/tolerance",
+      "section": "system/fvSolution",
+      "key": "solvers/p/tolerance",
+      "expression": null,
+      "template_value": "1e-10",
+      "location": {
+        "file": "system/fvSolution",
+        "line": 23,
+        "column": 25,
+        "token_spans": [
+          [
+            25,
+            30
+          ]
+        ]
+      },
+      "confidence": 0.95,
+      "explanation": "Solver setting."
+    },
+    {
+      "input": "system/fvSolution:solvers/p/relTol",
+      "section": "system/fvSolution",
+      "key": "solvers/p/relTol",
+      "expression": null,
+      "template_value": "0.1",
+      "location": {
+        "file": "system/fvSolution",
+        "line": 24,
+        "column": 25,
+        "token_spans": [
+          [
+            25,
+            28
+          ]
+        ]
+      },
+      "confidence": 0.95,
+      "explanation": "Solver setting."
+    },
+    {
+      "input": "system/fvSolution:solvers/U/tolerance",
+      "section": "system/fvSolution",
+      "key": "solvers/U/tolerance",
+      "expression": null,
+      "template_value": "1e-10",
+      "location": {
+        "file": "system/fvSolution",
+        "line": 32,
+        "column": 25,
+        "token_spans": [
+          [
+            25,
+            30
+          ]
+        ]
+      },
+      "confidence": 0.95,
+      "explanation": "Solver setting."
+    },
+    {
+      "input": "system/fvSolution:solvers/U/relTol",
+      "section": "system/fvSolution",
+      "key": "solvers/U/relTol",
+      "expression": null,
+      "template_value": "0.1",
+      "location": {
+        "file": "system/fvSolution",
+        "line": 33,
+        "column": 25,
+        "token_spans": [
+          [
+            25,
+            28
+          ]
+        ]
+      },
+      "confidence": 0.95,
+      "explanation": "Solver setting."
+    },
+    {
+      "input": "system/fvSolution:SIMPLE/nNonOrthogonalCorrectors",
+      "section": "system/fvSolution",
+      "key": "SIMPLE/nNonOrthogonalCorrectors",
+      "expression": null,
+      "template_value": "0",
+      "location": {
+        "file": "system/fvSolution",
+        "line": 39,
+        "column": 30,
+        "token_spans": [
+          [
+            30,
+            31
+          ]
+        ]
+      },
+      "confidence": 0.95,
+      "explanation": "Solver setting."
+    },
+    {
+      "input": "system/fvSolution:SIMPLE/pRefCell",
+      "section": "system/fvSolution",
+      "key": "SIMPLE/pRefCell",
+      "expression": null,
+      "template_value": "0",
+      "location": {
+        "file": "system/fvSolution",
+        "line": 40,
+        "column": 21,
+        "token_spans": [
+          [
+            21,
+            22
+          ]
+        ]
+      },
+      "confidence": 0.95,
+      "explanation": "Solver setting."
+    },
+    {
+      "input": "system/fvSolution:SIMPLE/pRefValue",
+      "section": "system/fvSolution",
+      "key": "SIMPLE/pRefValue",
+      "expression": null,
+      "template_value": "0",
+      "location": {
+        "file": "system/fvSolution",
+        "line": 41,
+        "column": 21,
+        "token_spans": [
+          [
+            21,
+            22
+          ]
+        ]
+      },
+      "confidence": 0.95,
+      "explanation": "Solver setting."
+    },
+    {
+      "input": "system/fvSolution:relaxationFactors/fields/p",
+      "section": "system/fvSolution",
+      "key": "relaxationFactors/fields/p",
+      "expression": null,
+      "template_value": "0.3",
+      "location": {
+        "file": "system/fvSolution",
+        "line": 48,
+        "column": 25,
+        "token_spans": [
+          [
+            25,
+            28
+          ]
+        ]
+      },
+      "confidence": 0.95,
+      "explanation": "Solver setting."
+    },
+    {
+      "input": "system/fvSolution:relaxationFactors/equations/U",
+      "section": "system/fvSolution",
+      "key": "relaxationFactors/equations/U",
+      "expression": null,
+      "template_value": "0.7",
+      "location": {
+        "file": "system/fvSolution",
+        "line": 52,
+        "column": 25,
+        "token_spans": [
+          [
+            25,
+            28
+          ]
+        ]
+      },
+      "confidence": 0.95,
+      "explanation": "Solver setting."
+    },
+    {
+      "input": "constant/MRFProperties:MRF1/cellZone",
+      "section": "constant/MRFProperties",
+      "key": "MRF1/cellZone",
+      "expression": null,
+      "template_value": "all",
+      "location": {
+        "file": "constant/MRFProperties",
+        "line": 20,
+        "column": 17,
+        "token_spans": [
+          [
+            17,
+            20
+          ]
+        ]
+      },
+      "confidence": 0.95,
+      "explanation": "Not varied."
+    },
+    {
+      "input": "constant/MRFProperties:MRF1/active",
+      "section": "constant/MRFProperties",
+      "key": "MRF1/active",
+      "expression": null,
+      "template_value": "yes",
+      "location": {
+        "file": "constant/MRFProperties",
+        "line": 21,
+        "column": 17,
+        "token_spans": [
+          [
+            17,
+            20
+          ]
+        ]
+      },
+      "confidence": 0.95,
+      "explanation": "Not varied."
+    },
+    {
+      "input": "constant/MRFProperties:MRF1/nonRotatingPatches",
+      "section": "constant/MRFProperties",
+      "key": "MRF1/nonRotatingPatches",
+      "expression": null,
+      "template_value": "(outerWall)",
+      "location": {
+        "file": "constant/MRFProperties",
+        "line": 23,
+        "column": 24,
+        "token_spans": [
+          [
+            25,
+            34
+          ]
+        ]
+      },
+      "confidence": 0.95,
+      "explanation": "Not varied."
+    },
+    {
+      "input": "constant/MRFProperties:MRF1/origin",
+      "section": "constant/MRFProperties",
+      "key": "MRF1/origin",
+      "expression": null,
+      "template_value": "(0 0 0)",
+      "location": {
+        "file": "constant/MRFProperties",
+        "line": 25,
+        "column": 15,
+        "token_spans": [
+          [
+            16,
+            17
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            20,
+            21
+          ]
+        ]
+      },
+      "confidence": 0.95,
+      "explanation": "Not varied."
+    },
+    {
+      "input": "constant/MRFProperties:MRF1/axis",
+      "section": "constant/MRFProperties",
+      "key": "MRF1/axis",
+      "expression": null,
+      "template_value": "(0 0 1)",
+      "location": {
+        "file": "constant/MRFProperties",
+        "line": 26,
+        "column": 15,
+        "token_spans": [
+          [
+            16,
+            17
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            20,
+            21
+          ]
+        ]
+      },
+      "confidence": 0.95,
+      "explanation": "Not varied."
+    },
+    {
+      "input": "constant/MRFProperties:MRF1/omega",
+      "section": "constant/MRFProperties",
+      "key": "MRF1/omega",
+      "expression": "{angular_velocity_inner_cylinder}",
+      "benchmark_parameters": [
+        "angular_velocity_inner_cylinder"
+      ],
+      "placeholder": "omega",
+      "template_value": "{omega}",
+      "location": {
+        "file": "constant/MRFProperties",
+        "line": 27,
+        "column": 15,
+        "token_spans": [
+          [
+            15,
+            22
+          ]
+        ]
+      },
+      "confidence": 0.8,
+      "explanation": "MRF zone rotates with the inner cylinder; the outer wall is non-rotating."
+    },
+    {
+      "input": "constant/transportProperties:transportModel",
+      "section": "constant/transportProperties",
+      "key": "transportModel",
+      "expression": null,
+      "template_value": "Newtonian",
+      "location": {
+        "file": "constant/transportProperties",
+        "line": 18,
+        "column": 17,
+        "token_spans": [
+          [
+            17,
+            26
+          ]
+        ]
+      },
+      "confidence": 0.95,
+      "explanation": "Categorical."
+    },
+    {
+      "input": "constant/transportProperties:nu",
+      "section": "constant/transportProperties",
+      "key": "nu",
+      "expression": null,
+      "template_value": "1",
+      "location": {
+        "file": "constant/transportProperties",
+        "line": 20,
+        "column": 17,
+        "token_spans": [
+          [
+            17,
+            18
+          ]
+        ]
+      },
+      "confidence": 0.9,
+      "explanation": "No viscosity parameter in benchmark."
+    },
+    {
+      "input": "constant/turbulenceProperties:simulationType",
+      "section": "constant/turbulenceProperties",
+      "key": "simulationType",
+      "expression": null,
+      "template_value": "laminar",
+      "location": {
+        "file": "constant/turbulenceProperties",
+        "line": 18,
+        "column": 16,
+        "token_spans": [
+          [
+            16,
+            23
+          ]
+        ]
+      },
+      "confidence": 0.95,
+      "explanation": "Categorical."
+    },
+    {
+      "input": "0/U:internalField",
+      "section": "0/U",
+      "key": "internalField",
+      "expression": null,
+      "template_value": "uniform (0 0 0)",
+      "location": {
+        "file": "0/U",
+        "line": 19,
+        "column": 17,
+        "token_spans": [
+          [
+            17,
+            24
+          ],
+          [
+            26,
+            27
+          ],
+          [
+            28,
+            29
+          ],
+          [
+            30,
+            31
+          ]
+        ]
+      },
+      "confidence": 0.9,
+      "explanation": "Initial condition not varied."
+    },
+    {
+      "input": "0/p:internalField",
+      "section": "0/p",
+      "key": "internalField",
+      "expression": null,
+      "template_value": "uniform 0",
+      "location": {
+        "file": "0/p",
+        "line": 19,
+        "column": 17,
+        "token_spans": [
+          [
+            17,
+            24
+          ],
+          [
+            25,
+            26
+          ]
+        ]
+      },
+      "confidence": 0.9,
+      "explanation": "Initial condition not varied."
+    }
+  ],
+  "unused_benchmark_parameters": [
+    "angular_velocity_outer_cylinder"
+  ],
+  "checks": {
+    "expression_problems": [],
+    "template_matches": {},
+    "summary": [
+      "Mapping: 6/32 OpenFOAM input(s) set from the benchmark parameters.",
+      "warning: benchmark parameter(s) not used by any OpenFOAM input: angular_velocity_outer_cylinder -- this implementation ignores them (fine only if every configuration uses the value the software has built in).",
+      "  ✓ all expressions evaluate for the 3 configuration(s)"
+    ]
+  }
+}

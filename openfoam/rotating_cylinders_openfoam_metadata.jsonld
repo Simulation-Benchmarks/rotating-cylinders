@@ -1,0 +1,310 @@
+{
+  "@context": {
+    "local": "https://github.com/Simulation-Benchmarks/rotating-cylinders/",
+    "@vocab": "http://w3id.org/nfdi4ing/metadata4ing#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "schema": "http://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "m4i": "http://w3id.org/nfdi4ing/metadata4ing#",
+    "mathmod": "https://mardi4nfdi.github.io/MathModDB/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "obo": "http://purl.obolibrary.org/obo/",
+    "wd": "http://www.wikidata.org/entity/",
+    "unit": "http://qudt.org/vocab/unit/",
+    "quantitykind": "http://qudt.org/vocab/quantitykind/",
+    "sio": "http://semanticscience.org/resource/",
+    "label": {
+      "@id": "rdfs:label"
+    },
+    "Field": {
+      "@id": "cr:Field"
+    },
+    "file object": {
+      "@id": "cr:FileObject"
+    },
+    "method": {
+      "@id": "m4i:Method"
+    },
+    "numerical variable": {
+      "@id": "m4i:NumericalVariable"
+    },
+    "numerical parameter": {
+      "@id": "m4i:NumericalParameter"
+    },
+    "text parameter": {
+      "@id": "m4i:TextParameter"
+    },
+    "processing step": {
+      "@id": "m4i:ProcessingStep"
+    },
+    "tool": {
+      "@id": "m4i:Tool"
+    },
+    "has numerical value": {
+      "@id": "m4i:hasNumericalValue"
+    },
+    "has string value": {
+      "@id": "m4i:hasStringValue"
+    },
+    "has unit": {
+      "@id": "m4i:hasUnit"
+    },
+    "has quantity kind": {
+      "@id": "m4i:hasKindOfQuantity"
+    },
+    "has part": {
+      "@id": "obo:BFO_0000051"
+    },
+    "has input": {
+      "@id": "obo:RO_0002233"
+    },
+    "has output": {
+      "@id": "obo:RO_0002234"
+    },
+    "has employed tool": {
+      "@id": "m4i:hasEmployedTool"
+    },
+    "has configuration": {
+      "@id": "m4i:usesConfiguration"
+    },
+    "has parameter set": {
+      "@id": "m4i:hasParameterSet"
+    },
+    "evaluates": {
+      "@id": "m4i:evaluates"
+    },
+    "investigates": {
+      "@id": "m4i:investigates"
+    },
+    "uses": {
+      "@id": "wd:P2283"
+    },
+    "describedAsDocumentedBy": {
+      "@id": "mathmod:P104"
+    },
+    "extract": {
+      "@id": "cr:extract"
+    },
+    "jsonPath": {
+      "@id": "cr:jsonPath"
+    },
+    "source": {
+      "@id": "cr:source"
+    },
+    "represents": {
+      "@id": "sio:SIO_000210"
+    },
+    "identifier": {
+      "@id": "m4i:identifier"
+    },
+    "dataType": {
+      "@id": "m4i:dataType"
+    },
+    "name": {
+      "@id": "schema:name"
+    },
+    "description": {
+      "@id": "schema:description"
+    },
+    "datePublished": {
+      "@id": "schema:datePublished"
+    },
+    "license": {
+      "@id": "schema:license"
+    },
+    "hasPart": {
+      "@id": "schema:hasPart"
+    },
+    "about": {
+      "@id": "schema:about"
+    },
+    "conformsTo": {
+      "@id": "dcterms:conformsTo"
+    },
+    "author": {
+      "@id": "schema:author"
+    },
+    "publisher": {
+      "@id": "schema:publisher"
+    },
+    "codeRepository": {
+      "@id": "schema:codeRepository"
+    },
+    "softwareRequirements": {
+      "@id": "schema:softwareRequirements"
+    },
+    "platformMetadata": {
+      "@id": "https://github.com/Simulation-Benchmarks/benchmantic/blob/ui_metadata/metadata/platform_schema.yaml#platformMetadata",
+      "@type": "@json"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "./",
+      "@type": "schema:Dataset",
+      "name": "rotating cylinders -- OpenFOAM",
+      "schema:isPartOf": {
+        "@id": "benchmark/1.0.0/minimal-configurations.json"
+      },
+      "platformMetadata": {
+        "schemaVersion": "0.1.0",
+        "schema": "https://github.com/Simulation-Benchmarks/benchmantic/blob/ui_metadata/metadata/platform_schema.yaml",
+        "isBasedOn": {
+          "benchmark": "rotating_cylinders_benchmark.jsonld",
+          "sourceHash": "sha256:bca4bba2ade7668a9d3f4eb72306246d541daf3efb2138467abd97880cd5f8ef"
+        },
+        "scope": "implementation",
+        "implementations": {
+          "openfoam": {
+            "software_name": "OpenFOAM",
+            "software_version": "v2412",
+            "software_url": "https://www.openfoam.com",
+            "software_repository": "https://develop.openfoam.com/Development/openfoam",
+            "language": "OpenFOAM case dictionaries (C++ solver), Snakemake and Python workflow",
+            "container": "opencfd/openfoam-run:2412",
+            "environment": "Docker image opencfd/openfoam-run:2412 run through Singularity by Snakemake; Python tools installed with conda (snakemake, semantic-benchmark).",
+            "workflow": "Snakemake · openfoam/Snakefile",
+            "discretization": "Cell-centred finite volume method, steady SIMPLE pressure-velocity coupling with an MRF zone",
+            "element_family": "Collocated finite volumes; second-order linear/linearUpwind schemes are likely",
+            "cell_type": "Hexahedral (structured, graded; blockMesh, one cell layer in z)",
+            "solver": "simpleFoam (SIMPLE algorithm); segregated linear solvers (likely GAMG for p, smoothSolver for U)",
+            "nonlinear_solver": "SIMPLE segregated iteration (fixed-point), no Newton",
+            "linear_solver": "GAMG for pressure, smoothSolver for velocity (assumed defaults)",
+            "stopping_rule": "Runs until the end time of 10000 iterations or until the residual controls are met",
+            "settings": [
+              {
+                "aspect": "Solver",
+                "value": "simpleFoam (steady, incompressible)"
+              },
+              {
+                "aspect": "Rotation treatment",
+                "value": "MRF (constant/MRFProperties) with ω = 100 rad/s"
+              },
+              {
+                "aspect": "Mesh generation",
+                "value": "blockMesh, 4 blocks, grading 1.1"
+              },
+              {
+                "aspect": "Iterations",
+                "value": "10000"
+              }
+            ],
+            "implementation_type": "third-party add-on",
+            "dependencies": [
+              "OpenFOAM v2412 (opencfd/openfoam-run:2412)",
+              "Snakemake",
+              "Singularity/Apptainer",
+              "Python 3",
+              "NumPy",
+              "semantic-benchmark",
+              "snakemake-report-plugin-rocrate"
+            ],
+            "input_mapping": "rotating_cylinders_mapping.json",
+            "authors": [
+              {
+                "name": "Vasiliy Seibert"
+              },
+              {
+                "name": "Bernd Flemisch"
+              },
+              {
+                "name": "Mahdi Jafarkhani"
+              },
+              {
+                "name": "Sarbani Roy"
+              }
+            ],
+            "license": "MIT",
+            "_sources": {
+              "software_name": "config",
+              "software_version": "config",
+              "software_url": "config",
+              "software_repository": "human",
+              "language": "llm",
+              "container": "config",
+              "environment": "llm",
+              "workflow": "description",
+              "discretization": "llm",
+              "element_family": "llm",
+              "cell_type": "llm",
+              "solver": "llm",
+              "nonlinear_solver": "llm",
+              "linear_solver": "llm",
+              "stopping_rule": "llm",
+              "settings": "llm",
+              "implementation_type": "human",
+              "dependencies": "dataset",
+              "input_mapping": "description",
+              "authors": "config",
+              "license": "description"
+            },
+            "_ai": {
+              "software_version": {
+                "confidence": 0.9,
+                "explanation": "Container opencfd/openfoam-run:2412."
+              },
+              "software_url": {
+                "confidence": 0.9,
+                "explanation": "OpenCFD OpenFOAM website."
+              },
+              "software_repository": {
+                "confidence": 0.85,
+                "explanation": "Official OpenFOAM (ESI/OpenCFD) source repository."
+              },
+              "language": {
+                "confidence": 0.7,
+                "explanation": "The benchmark consists of case files, a Snakefile and Python scripts."
+              },
+              "environment": {
+                "confidence": 0.9,
+                "explanation": "From the Snakefile and environment files."
+              },
+              "discretization": {
+                "confidence": 0.75,
+                "explanation": "simpleFoam with constant/MRFProperties."
+              },
+              "element_family": {
+                "confidence": 0.3,
+                "explanation": "fvSchemes are not shown; the schemes are assumed."
+              },
+              "cell_type": {
+                "confidence": 0.85,
+                "explanation": "blockMesh with 4 blocks in a 2D annulus."
+              },
+              "solver": {
+                "confidence": 0.5,
+                "explanation": "simpleFoam is in the log; the linear solver choices are assumed."
+              },
+              "nonlinear_solver": {
+                "confidence": 0.7,
+                "explanation": "simpleFoam is a steady segregated solver."
+              },
+              "linear_solver": {
+                "confidence": 0.3,
+                "explanation": "fvSolution is not shown."
+              },
+              "stopping_rule": {
+                "confidence": 0.4,
+                "explanation": "The output directory is 10000; the residual controls are not shown."
+              },
+              "settings": {
+                "confidence": 0.6,
+                "explanation": "From the Snakefile."
+              },
+              "implementation_type": {
+                "confidence": 0.6,
+                "explanation": "The benchmark case is written by the benchmark authors, not by the OpenFOAM developers."
+              },
+              "dependencies": {
+                "confidence": 0.8,
+                "explanation": "From the Snakefile, environment files and compute_l2_error.py."
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

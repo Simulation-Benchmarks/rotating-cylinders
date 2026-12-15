@@ -178,6 +178,55 @@
             "element_family": "Face-centered diamond CVFE (non-conforming P1-type) for velocity; cell-centered TPFA (piecewise constant) for pressure",
             "cell_type": "Quadrilaterals (curved annulus sectors, cake grid with 2D UGGrid)",
             "solver": "Newton (multidomain) with UMFPack direct linear solver by default; optional iterative GMRES with Stokes preconditioner",
+            "nonlinear_solver": "Multidomain Newton, fully coupled momentum and mass, numerical Jacobian",
+            "linear_solver": "UMFPack direct solver by default; optional GMRES with a block-triangular Stokes preconditioner (AMG for velocity), residual reduction 1e-10",
+            "stopping_rule": "Newton stops when the absolute residual is below 4e-6 (at least 1 step)",
+            "settings": [
+              {
+                "aspect": "Momentum discretization",
+                "value": "Face-centered diamond CVFE"
+              },
+              {
+                "aspect": "Mass discretization",
+                "value": "Cell-centered TPFA"
+              },
+              {
+                "aspect": "Grid",
+                "value": "2D UGGrid, cake grid (CakeGridManager), quadrilaterals"
+              },
+              {
+                "aspect": "Inertia terms",
+                "value": "Enabled (EnableInertiaTerms = true)"
+              },
+              {
+                "aspect": "Convection upwind weight",
+                "value": "0.5 (central)"
+              },
+              {
+                "aspect": "Velocity gradient",
+                "value": "Unsymmetrized velocity gradient enabled"
+              },
+              {
+                "aspect": "Fluid properties",
+                "value": "Density 1 kg/m^3, dynamic viscosity 1 Pa s"
+              },
+              {
+                "aspect": "Numeric differentiation",
+                "value": "Mass: PriVarMagnitude 1e-2, BaseEpsilon 0.01; Momentum: PriVarMagnitude 0.2, BaseEpsilon 0.01"
+              },
+              {
+                "aspect": "Pressure reference",
+                "value": "Shifted to match exact pressure at first cell centre"
+              },
+              {
+                "aspect": "Error quadrature",
+                "value": "Order 3 element quadrature"
+              },
+              {
+                "aspect": "Gravity",
+                "value": "Disabled"
+              }
+            ],
             "implementation_type": "core simulator",
             "dependencies": [
               "dune-istl@21c67275b17e (origin/releases/2.10, 2025-02-03 09:13:05 +0000)",
@@ -188,6 +237,12 @@
               "dune-common@fa09b5bd31ef (origin/releases/2.10, 2025-06-03 21:04:17 +0000)"
             ],
             "input_mapping": "rotating_cylinders_mapping.json",
+            "authors": [
+              {
+                "name": "DuMux Project contributors"
+              }
+            ],
+            "license": "GPL-3.0-or-later",
             "_sources": {
               "software_name": "config",
               "software_version": "config",
@@ -201,9 +256,15 @@
               "element_family": "llm",
               "cell_type": "llm",
               "solver": "llm",
+              "nonlinear_solver": "llm",
+              "linear_solver": "llm",
+              "stopping_rule": "llm",
+              "settings": "llm",
               "implementation_type": "human",
               "dependencies": "dataset",
-              "input_mapping": "description"
+              "input_mapping": "description",
+              "authors": "config",
+              "license": "description"
             },
             "_ai": {
               "software_version": {
@@ -245,6 +306,22 @@
               "implementation_type": {
                 "confidence": 0.6,
                 "explanation": "The test lives in DuMux's test suite (test_ff_navierstokes_rotatingcylinders in CMake) with reference files in the DuMux tree."
+              },
+              "nonlinear_solver": {
+                "confidence": 0.9,
+                "explanation": "MultiDomainNewtonSolver with DiffMethod::numeric in main.cc."
+              },
+              "linear_solver": {
+                "confidence": 0.8,
+                "explanation": "main.cc branches on LinearSolver.UseIterativeSolver; params give GMRES settings."
+              },
+              "stopping_rule": {
+                "confidence": 0.9,
+                "explanation": "Newton.MaxAbsoluteResidual = 4e-6, MinSteps = 1."
+              },
+              "settings": {
+                "confidence": 0.85,
+                "explanation": "Taken from params.input, properties.hh and main.cc."
               }
             }
           }

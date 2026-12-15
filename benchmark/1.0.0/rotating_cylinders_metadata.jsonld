@@ -175,7 +175,7 @@
           ],
           "vv_type": "verification",
           "research_field": "Fluid mechanics",
-          "governing_equations": "Incompressible Navier-Stokes equations (single-phase, with inertia terms)",
+          "governing_equations": "Incompressible Navier-Stokes equations (steady, laminar)",
           "regime": [
             "Laminar",
             "Steady state",
@@ -187,15 +187,13 @@
             "Verification against analytical solution"
           ],
           "keywords": [
-            "Taylor-Couette flow",
-            "rotating cylinders",
-            "Navier-Stokes",
-            "Stokes",
-            "annulus",
-            "analytical solution",
-            "mesh convergence",
-            "finite volume",
-            "free flow"
+            "\"Taylor-Couette flow\"",
+            "\"rotating cylinders\"",
+            "\"Navier-Stokes\"",
+            "\"Stokes\"",
+            "\"analytical solution\"",
+            "\"mesh convergence\"",
+            "\"verification\""
           ],
           "research_problem": {
             "label": "Taylor–Couette flow",
@@ -207,7 +205,7 @@
           },
           "reference_solution": "Analytical solution (Taylor-Couette flow between rotating cylinders)",
           "reference_equations": "u_\\theta(r) = A r + \\frac{B}{r},\\quad p(r) = \\frac{1}{2}A^2 r^2 + 2AB\\ln r - \\frac{B^2}{2 r^2},\\quad A = \\frac{\\omega_2 r_2^2 - \\omega_1 r_1^2}{r_2^2 - r_1^2},\\quad B = \\frac{(\\omega_1-\\omega_2) r_1^2 r_2^2}{r_2^2 - r_1^2}",
-          "domain": "Annulus between r = 1 m and r = 2 m, full 360 degrees.",
+          "domain": "Annulus between the inner cylinder r = 1 m and the outer cylinder r = 2 m.",
           "geometry_figure": "‹Geometry figure (file in the crate)›",
           "boundary_conditions": [
             {
@@ -350,12 +348,6 @@
             "x_scale": "log",
             "y_scale": "log"
           },
-          "authors": [
-            {
-              "name": "DuMux Project contributors"
-            }
-          ],
-          "license": "GPL-3.0-or-later",
           "repository": "‹Benchmark repository›",
           "doi": "‹DOI›",
           "_sources": {
@@ -419,10 +411,6 @@
               "confidence": 0.85,
               "explanation": "Three mesh refinements with errors against the exact solution."
             },
-            "keywords": {
-              "confidence": 0.7,
-              "explanation": "Derived from the problem description."
-            },
             "reference_solution": {
               "confidence": 0.95,
               "explanation": "analyticalSolution in problem.hh provides velocity and pressure."
@@ -450,8 +438,93 @@
             "error_notes": {
               "confidence": 0.9,
               "explanation": "From the error loop and pressure shift in main.cc."
+            },
+            "tag_meanings": {
+              "confidence": 0.6,
+              "explanation": "Definitions of the tags used above; no terminology links known."
+            },
+            "geometry_caption": {
+              "confidence": 0.85,
+              "explanation": "Follows from the geometry parameters."
+            },
+            "domain_quantities": {
+              "confidence": 0.9,
+              "explanation": "Computed from r0 = 1 m and r1 = 2 m (area = 3π)."
+            },
+            "configuration_notes": {
+              "confidence": 0.8,
+              "explanation": "From the numerical parameters and the Snakefile (ntheta = cells_angular // 4, grading g)."
             }
-          }
+          },
+          "tag_meanings": [
+            {
+              "tag": "verification",
+              "meaning": "Simulation results are compared with an exact or manufactured solution to check the numerical implementation.",
+              "link": ""
+            },
+            {
+              "tag": "Fluid mechanics",
+              "meaning": "The study of the motion of liquids and gases and the forces acting on them.",
+              "link": ""
+            },
+            {
+              "tag": "Incompressible Navier-Stokes equations",
+              "meaning": "Momentum and mass balance equations for a fluid of constant density.",
+              "link": ""
+            },
+            {
+              "tag": "Laminar",
+              "meaning": "Smooth, layered flow without turbulence.",
+              "link": ""
+            },
+            {
+              "tag": "Steady state",
+              "meaning": "The flow field does not change in time.",
+              "link": ""
+            },
+            {
+              "tag": "Incompressible",
+              "meaning": "The fluid density is constant and the velocity field is divergence-free.",
+              "link": ""
+            },
+            {
+              "tag": "2D",
+              "meaning": "The problem is solved in two spatial dimensions.",
+              "link": ""
+            },
+            {
+              "tag": "Mesh convergence",
+              "meaning": "Errors are studied as the mesh is refined.",
+              "link": ""
+            },
+            {
+              "tag": "Verification against analytical solution",
+              "meaning": "Numerical errors are measured relative to a known closed-form solution.",
+              "link": ""
+            }
+          ],
+          "geometry_caption": "Computational domain: 2D annular cross-section between two concentric cylinders (r0 = 1 m, r1 = 2 m).",
+          "domain_quantities": [
+            {
+              "name": "Gap width",
+              "value": "1.0",
+              "unit": "m"
+            },
+            {
+              "name": "Radius ratio r0/r1",
+              "value": "0.5",
+              "unit": "-"
+            },
+            {
+              "name": "Annulus area",
+              "value": "9.42",
+              "unit": "m^2"
+            }
+          ],
+          "configuration_notes": "Each level doubles the radial cells (20, 40, 80) and the angular cells (80, 160, 320). The mesh is built with blockMesh from 4 blocks, each with cells_angular/4 angular cells, and the radial cells are graded with a factor of 1.1.",
+          "_reviewed": [
+            "keywords"
+          ]
         },
         "runFields": [
           "published",
@@ -466,7 +539,8 @@
         ],
         "scope": "benchmark",
         "implementationFiles": {
-          "dumux": "dumux/rotating_cylinders_dumux_metadata.jsonld"
+          "dumux": "dumux/rotating_cylinders_dumux_metadata.jsonld",
+          "openfoam": "openfoam/rotating_cylinders_openfoam_metadata.jsonld"
         }
       }
     },
