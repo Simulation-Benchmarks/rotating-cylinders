@@ -1,0 +1,200 @@
+{
+  "software": "OpenFOAM",
+  "reference": {
+    "file": "benchmark/1.0.0/minimal-configurations.json",
+    "label": "rotating cylinders",
+    "configurations": [
+      "100_0_20_80",
+      "100_0_40_160",
+      "100_0_80_320"
+    ]
+  },
+  "benchmark_parameters": {
+    "inner_radius": {
+      "unit": "unit:M",
+      "quantityKind": null
+    },
+    "outer_radius": {
+      "unit": "unit:M",
+      "quantityKind": null
+    },
+    "cells_radial": {
+      "unit": "unit:UNITLESS",
+      "quantityKind": "http://qudt.org/vocab/quantitykind/Count"
+    },
+    "cells_angular": {
+      "unit": "unit:UNITLESS",
+      "quantityKind": "http://qudt.org/vocab/quantitykind/Count"
+    },
+    "mesh_grading": {
+      "unit": "unit:UNITLESS",
+      "quantityKind": "http://qudt.org/vocab/quantitykind/Count"
+    },
+    "angular_velocity_inner_cylinder": {
+      "unit": "unit:RAD-PER-SEC",
+      "quantityKind": null
+    },
+    "angular_velocity_outer_cylinder": {
+      "unit": "unit:RAD-PER-SEC",
+      "quantityKind": null
+    }
+  },
+  "inputs": [
+    {
+      "input": "system/blockMeshDict.template:geom/r0",
+      "section": "system/blockMeshDict.template",
+      "key": "geom/r0",
+      "expression": "{inner_radius}",
+      "benchmark_parameters": [
+        "inner_radius"
+      ],
+      "placeholder": "r0",
+      "template_value": "{r0}",
+      "location": {
+        "file": "system/blockMeshDict.template",
+        "line": 21,
+        "column": 17,
+        "token_spans": [
+          [
+            17,
+            21
+          ]
+        ]
+      },
+      "confidence": 0.97,
+      "explanation": "Inner radius maps directly."
+    },
+    {
+      "input": "system/blockMeshDict.template:geom/r1",
+      "section": "system/blockMeshDict.template",
+      "key": "geom/r1",
+      "expression": "{outer_radius}",
+      "benchmark_parameters": [
+        "outer_radius"
+      ],
+      "placeholder": "r1",
+      "template_value": "{r1}",
+      "location": {
+        "file": "system/blockMeshDict.template",
+        "line": 22,
+        "column": 17,
+        "token_spans": [
+          [
+            17,
+            21
+          ]
+        ]
+      },
+      "confidence": 0.97,
+      "explanation": "Outer radius maps directly."
+    },
+    {
+      "input": "system/blockMeshDict.template:geom/nr",
+      "section": "system/blockMeshDict.template",
+      "key": "geom/nr",
+      "expression": "{cells_radial}",
+      "benchmark_parameters": [
+        "cells_radial"
+      ],
+      "placeholder": "nr",
+      "template_value": "{nr}",
+      "location": {
+        "file": "system/blockMeshDict.template",
+        "line": 24,
+        "column": 17,
+        "token_spans": [
+          [
+            17,
+            21
+          ]
+        ]
+      },
+      "confidence": 0.9,
+      "explanation": "Radial cell count maps directly."
+    },
+    {
+      "input": "system/blockMeshDict.template:geom/ntheta",
+      "section": "system/blockMeshDict.template",
+      "key": "geom/ntheta",
+      "expression": "{cells_angular // 4}",
+      "benchmark_parameters": [
+        "cells_angular"
+      ],
+      "placeholder": "ntheta",
+      "template_value": "{ntheta}",
+      "location": {
+        "file": "system/blockMeshDict.template",
+        "line": 25,
+        "column": 17,
+        "token_spans": [
+          [
+            17,
+            25
+          ]
+        ]
+      },
+      "confidence": 0.75,
+      "explanation": "Mesh has 4 azimuthal blocks, so each block gets a quarter of the angular cells."
+    },
+    {
+      "input": "system/blockMeshDict.template:geom/g",
+      "section": "system/blockMeshDict.template",
+      "key": "geom/g",
+      "expression": "{mesh_grading}",
+      "benchmark_parameters": [
+        "mesh_grading"
+      ],
+      "placeholder": "g",
+      "template_value": "{g}",
+      "location": {
+        "file": "system/blockMeshDict.template",
+        "line": 27,
+        "column": 17,
+        "token_spans": [
+          [
+            17,
+            20
+          ]
+        ]
+      },
+      "confidence": 0.92,
+      "explanation": "Radial grading expansion ratio maps directly."
+    },
+    {
+      "input": "constant/MRFProperties:MRF1/omega",
+      "section": "constant/MRFProperties",
+      "key": "MRF1/omega",
+      "expression": "{angular_velocity_inner_cylinder}",
+      "benchmark_parameters": [
+        "angular_velocity_inner_cylinder"
+      ],
+      "placeholder": "omega",
+      "template_value": "{omega}",
+      "location": {
+        "file": "constant/MRFProperties",
+        "line": 27,
+        "column": 15,
+        "token_spans": [
+          [
+            15,
+            22
+          ]
+        ]
+      },
+      "confidence": 0.6,
+      "explanation": "MRF zone around the inner cylinder rotates at the inner cylinder angular velocity."
+    }
+  ],
+  "unused_benchmark_parameters": [
+    "angular_velocity_outer_cylinder"
+  ],
+  "checks": {
+    "expression_problems": [],
+    "template_matches": {},
+    "summary": [
+      "Mapping: 6/6 OpenFOAM input(s) set from the benchmark parameters.",
+      "warning: benchmark parameter(s) not used by any OpenFOAM input: angular_velocity_outer_cylinder -- this implementation ignores them (fine only if every configuration uses the value the software has built in).",
+      "  ✓ all expressions evaluate for the 3 configuration(s)"
+    ]
+  }
+}

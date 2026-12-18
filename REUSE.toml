@@ -119,3 +119,9 @@ path = ".pre-commit-config.yaml"
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 The rotating-cylinders authors"
 SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = "**/*.jsonld"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 The benchmark authors"
+SPDX-License-Identifier = "CC0-1.0"
