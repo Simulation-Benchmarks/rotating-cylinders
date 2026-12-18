@@ -64,8 +64,8 @@
           ]
         ]
       },
-      "confidence": 0.8,
-      "explanation": "Two radial segments each get cells_radial cells (template 80 80 vs. benchmark radial count)."
+      "confidence": 0.6,
+      "explanation": "Two radial segments (split at mid radius), each using cells_radial, matching the template's two-zone pattern."
     },
     {
       "input": "Grid.Cells1",
@@ -114,8 +114,8 @@
           ]
         ]
       },
-      "confidence": 0.9,
-      "explanation": "Grading mirrored in the second radial segment (template 1.1 -1.1)."
+      "confidence": 0.85,
+      "explanation": "Grading mirrored in the second radial zone."
     },
     {
       "input": "Grid.Grading1",
@@ -134,8 +134,8 @@
           ]
         ]
       },
-      "confidence": 0.7,
-      "explanation": "Angular grading is uniform (1.0) and not varied by the benchmark."
+      "confidence": 0.8,
+      "explanation": "Uniform angular grading is not varied by the benchmark."
     },
     {
       "input": "Grid.Radial0",
@@ -167,7 +167,7 @@
         ]
       },
       "confidence": 0.9,
-      "explanation": "Radial grid points are inner radius, midpoint, outer radius (template 1.0 1.5 2.0)."
+      "explanation": "Radii list from inner to mid to outer radius."
     },
     {
       "input": "Grid.Angular1",
@@ -190,8 +190,8 @@
           ]
         ]
       },
-      "confidence": 0.85,
-      "explanation": "Full annulus 0 to 360 degrees is fixed, not a benchmark parameter."
+      "confidence": 0.8,
+      "explanation": "Full 0-360 degree range is fixed, not a benchmark parameter."
     },
     {
       "input": "Problem.Name",
@@ -233,8 +233,8 @@
           ]
         ]
       },
-      "confidence": 0.97,
-      "explanation": "Inner cylinder angular velocity in rad/s, same unit."
+      "confidence": 0.98,
+      "explanation": "Inner cylinder angular velocity in rad/s."
     },
     {
       "input": "Problem.Omega2",
@@ -256,8 +256,48 @@
           ]
         ]
       },
-      "confidence": 0.97,
-      "explanation": "Outer cylinder angular velocity in rad/s, same unit."
+      "confidence": 0.98,
+      "explanation": "Outer cylinder angular velocity in rad/s."
+    },
+    {
+      "input": "Problem.EnableGravity",
+      "section": "Problem",
+      "key": "EnableGravity",
+      "expression": null,
+      "template_value": "false",
+      "location": {
+        "file": "params.input",
+        "line": 13,
+        "column": 17,
+        "token_spans": [
+          [
+            17,
+            22
+          ]
+        ]
+      },
+      "confidence": 0.95,
+      "explanation": "Physics switch not varied by the benchmark."
+    },
+    {
+      "input": "Problem.EnableInertiaTerms",
+      "section": "Problem",
+      "key": "EnableInertiaTerms",
+      "expression": null,
+      "template_value": "true",
+      "location": {
+        "file": "params.input",
+        "line": 14,
+        "column": 22,
+        "token_spans": [
+          [
+            22,
+            26
+          ]
+        ]
+      },
+      "confidence": 0.95,
+      "explanation": "Physics switch not varied by the benchmark."
     }
   ],
   "unused_benchmark_parameters": [],
@@ -292,7 +332,7 @@
       ]
     },
     "summary": [
-      "Mapping: 6/9 DuMux input(s) set from the benchmark parameters.",
+      "Mapping: 6/11 DuMux input(s) set from the benchmark parameters.",
       "  ✓ all expressions evaluate for the 3 configuration(s)"
     ]
   }

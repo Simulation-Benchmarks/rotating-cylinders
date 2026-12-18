@@ -13,3 +13,4 @@ crate-description: "Provenance run of the rotating-cylinders benchmark using DuM
 metadata-files:
   - ../../benchmark/1.0.0/rotating_cylinders_metadata.jsonld
   - ../../dumux/rotating_cylinders_dumux_metadata.jsonld
+  - ../../benchmark/1.0.0/rotating_cylinders_geometry.svg

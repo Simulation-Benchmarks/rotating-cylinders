@@ -162,33 +162,41 @@
             "software_version": "v2412",
             "software_url": "https://www.openfoam.com",
             "software_repository": "https://develop.openfoam.com/Development/openfoam",
-            "language": "OpenFOAM case dictionaries (C++ solver), Snakemake and Python workflow",
+            "language": "OpenFOAM case dictionaries with Snakemake and Python scripts",
             "container": "opencfd/openfoam-run:2412",
-            "environment": "Docker image opencfd/openfoam-run:2412 run through Singularity by Snakemake; Python tools installed with conda (snakemake, semantic-benchmark).",
+            "environment": "Singularity/Apptainer run of the Docker image opencfd/openfoam-run:2412, driven by Snakemake.",
             "workflow": "Snakemake · openfoam/Snakefile",
-            "discretization": "Cell-centred finite volume method, steady SIMPLE pressure-velocity coupling with an MRF zone",
-            "element_family": "Collocated finite volumes; second-order linear/linearUpwind schemes are likely",
-            "cell_type": "Hexahedral (structured, graded; blockMesh, one cell layer in z)",
-            "solver": "simpleFoam (SIMPLE algorithm); segregated linear solvers (likely GAMG for p, smoothSolver for U)",
-            "nonlinear_solver": "SIMPLE segregated iteration (fixed-point), no Newton",
-            "linear_solver": "GAMG for pressure, smoothSolver for velocity (assumed defaults)",
-            "stopping_rule": "Runs until the end time of 10000 iterations or until the residual controls are met",
+            "discretization": "Cell-centred finite volume method with SIMPLE pressure-velocity coupling",
+            "element_family": "Collocated finite volumes; the discretization schemes are set in fvSchemes (not shown)",
+            "cell_type": "Hexahedra (one-cell-thick extrusion of quadrilaterals) from a 4-block blockMesh O-grid",
+            "solver": "simpleFoam (steady SIMPLE) with MRF; linear solvers for p and U with tolerance 1e-10 and relTol 0.1",
+            "nonlinear_solver": "SIMPLE segregated iteration with under-relaxation (p 0.3, U equation 0.7)",
+            "linear_solver": "OpenFOAM linear solvers for p and U (type set in fvSolution), tolerance 1e-10, relTol 0.1",
+            "stopping_rule": "Fixed 10000 SIMPLE iterations (endTime = 10000, deltaT = 1)",
             "settings": [
               {
                 "aspect": "Solver",
-                "value": "simpleFoam (steady, incompressible)"
+                "value": "simpleFoam, laminar, Newtonian, nu = 1 m^2/s"
               },
               {
-                "aspect": "Rotation treatment",
-                "value": "MRF (constant/MRFProperties) with ω = 100 rad/s"
+                "aspect": "Rotation",
+                "value": "MRF zone (all cells), origin (0 0 0), axis (0 0 1), omega = inner angular velocity, outerWall non-rotating"
               },
               {
-                "aspect": "Mesh generation",
-                "value": "blockMesh, 4 blocks, grading 1.1"
+                "aspect": "Under-relaxation",
+                "value": "p 0.3, U equation 0.7"
               },
               {
-                "aspect": "Iterations",
-                "value": "10000"
+                "aspect": "Pressure reference",
+                "value": "pRefCell 0, pRefValue 0"
+              },
+              {
+                "aspect": "Non-orthogonal correctors",
+                "value": "0"
+              },
+              {
+                "aspect": "Mesh",
+                "value": "blockMesh 4 blocks, radial grading 1.1"
               }
             ],
             "implementation_type": "third-party add-on",
@@ -196,10 +204,10 @@
               "OpenFOAM v2412 (opencfd/openfoam-run:2412)",
               "Snakemake",
               "Singularity/Apptainer",
-              "Python 3",
-              "NumPy",
+              "Python 3 with NumPy",
               "semantic-benchmark",
-              "snakemake-report-plugin-rocrate"
+              "pandas",
+              "matplotlib"
             ],
             "input_mapping": "rotating_cylinders_mapping.json",
             "authors": [
@@ -246,60 +254,60 @@
                 "explanation": "Container opencfd/openfoam-run:2412."
               },
               "software_url": {
-                "confidence": 0.9,
+                "confidence": 0.85,
                 "explanation": "OpenCFD OpenFOAM website."
               },
               "software_repository": {
-                "confidence": 0.85,
-                "explanation": "Official OpenFOAM (ESI/OpenCFD) source repository."
+                "confidence": 0.8,
+                "explanation": "Public repository of the OpenCFD OpenFOAM release."
               },
               "language": {
                 "confidence": 0.7,
-                "explanation": "The benchmark consists of case files, a Snakefile and Python scripts."
+                "explanation": "The implementation is a case template plus Snakefile and Python post-processing."
               },
               "environment": {
                 "confidence": 0.9,
-                "explanation": "From the Snakefile and environment files."
+                "explanation": "From the Snakefile and run_benchmark.py (--use-singularity)."
               },
               "discretization": {
-                "confidence": 0.75,
-                "explanation": "simpleFoam with constant/MRFProperties."
+                "confidence": 0.85,
+                "explanation": "simpleFoam is a finite volume solver using SIMPLE."
               },
               "element_family": {
-                "confidence": 0.3,
-                "explanation": "fvSchemes are not shown; the schemes are assumed."
+                "confidence": 0.4,
+                "explanation": "fvSchemes is not provided."
               },
               "cell_type": {
                 "confidence": 0.85,
-                "explanation": "blockMesh with 4 blocks in a 2D annulus."
+                "explanation": "blockMesh with 4 azimuthal blocks and a 2D extrusion."
               },
               "solver": {
-                "confidence": 0.5,
-                "explanation": "simpleFoam is in the log; the linear solver choices are assumed."
+                "confidence": 0.75,
+                "explanation": "From log.simpleFoam and the fvSolution mapping."
               },
               "nonlinear_solver": {
-                "confidence": 0.7,
-                "explanation": "simpleFoam is a steady segregated solver."
+                "confidence": 0.85,
+                "explanation": "From the relaxationFactors in the mapping."
               },
               "linear_solver": {
-                "confidence": 0.3,
-                "explanation": "fvSolution is not shown."
+                "confidence": 0.5,
+                "explanation": "Solver type is not shown, only the tolerances."
               },
               "stopping_rule": {
-                "confidence": 0.4,
-                "explanation": "The output directory is 10000; the residual controls are not shown."
+                "confidence": 0.8,
+                "explanation": "From controlDict in the mapping."
               },
               "settings": {
-                "confidence": 0.6,
-                "explanation": "From the Snakefile."
+                "confidence": 0.8,
+                "explanation": "From the mapping of the case inputs."
               },
               "implementation_type": {
-                "confidence": 0.6,
-                "explanation": "The benchmark case is written by the benchmark authors, not by the OpenFOAM developers."
+                "confidence": 0.7,
+                "explanation": "The benchmark is written outside the OpenFOAM core by the benchmark authors."
               },
               "dependencies": {
                 "confidence": 0.8,
-                "explanation": "From the Snakefile, environment files and compute_l2_error.py."
+                "explanation": "From the environment files, Snakefile and scripts."
               }
             }
           }

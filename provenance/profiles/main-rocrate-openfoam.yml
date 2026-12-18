@@ -14,3 +14,4 @@ crate-description: "Provenance run of the rotating-cylinders benchmark using Ope
 metadata-files:
   - ../../benchmark/1.0.0/rotating_cylinders_metadata.jsonld
   - ../../openfoam/rotating_cylinders_openfoam_metadata.jsonld
+  - ../../benchmark/1.0.0/rotating_cylinders_geometry.svg

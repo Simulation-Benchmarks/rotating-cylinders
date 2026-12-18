@@ -206,7 +206,7 @@
           "reference_solution": "Analytical solution (Taylor-Couette flow between rotating cylinders)",
           "reference_equations": "u_\\theta(r) = A r + \\frac{B}{r},\\quad p(r) = \\frac{1}{2}A^2 r^2 + 2AB\\ln r - \\frac{B^2}{2 r^2},\\quad A = \\frac{\\omega_2 r_2^2 - \\omega_1 r_1^2}{r_2^2 - r_1^2},\\quad B = \\frac{(\\omega_1-\\omega_2) r_1^2 r_2^2}{r_2^2 - r_1^2}",
           "domain": "Annulus between the inner cylinder r = 1 m and the outer cylinder r = 2 m.",
-          "geometry_figure": "‹Geometry figure (file in the crate)›",
+          "geometry_figure": "rotating_cylinders_geometry.svg",
           "boundary_conditions": [
             {
               "boundary": "Inner cylinder (r = 1 m)",
@@ -460,12 +460,18 @@
             {
               "tag": "verification",
               "meaning": "Simulation results are compared with an exact or manufactured solution to check the numerical implementation.",
-              "link": ""
+              "link": "https://terminology.tib.eu/ts/ontologies/cso/terms?iri=https%3A%2F%2Fcso.kmi.open.ac.uk%2Ftopics%2Fverification",
+              "term": "verification",
+              "vocabulary": "CSO",
+              "iri": "https://cso.kmi.open.ac.uk/topics/verification"
             },
             {
               "tag": "Fluid mechanics",
               "meaning": "The study of the motion of liquids and gases and the forces acting on them.",
-              "link": ""
+              "link": "https://terminology.tib.eu/ts/ontologies/dfgfo2024/terms?iri=https%3A%2F%2Fw3id.org%2Fdfgfo%2F2024%2F422-03",
+              "term": "Fluid Mechanics",
+              "vocabulary": "dfgfo",
+              "iri": "https://w3id.org/dfgfo/2024/422-03"
             },
             {
               "tag": "Incompressible Navier-Stokes equations",
@@ -475,12 +481,18 @@
             {
               "tag": "Laminar",
               "meaning": "Smooth, layered flow without turbulence.",
-              "link": ""
+              "link": "https://terminology.tib.eu/ts/ontologies/sweet/terms?iri=http%3A%2F%2Fsweetontology.net%2FstateFluid%2FLaminar",
+              "term": "laminar",
+              "vocabulary": "SWEET",
+              "iri": "http://sweetontology.net/stateFluid/Laminar"
             },
             {
               "tag": "Steady state",
               "meaning": "The flow field does not change in time.",
-              "link": ""
+              "link": "https://terminology.tib.eu/ts/ontologies/sweet/terms?iri=http%3A%2F%2Fsweetontology.net%2FpropSpaceHeight%2FSeaState",
+              "term": "sea state",
+              "vocabulary": "SWEET",
+              "iri": "http://sweetontology.net/propSpaceHeight/SeaState"
             },
             {
               "tag": "Incompressible",
@@ -501,6 +513,46 @@
               "tag": "Verification against analytical solution",
               "meaning": "Numerical errors are measured relative to a known closed-form solution.",
               "link": ""
+            },
+            {
+              "tag": "Incompressible Navier-Stokes equations (steady, laminar)",
+              "meaning": "",
+              "term": "",
+              "vocabulary": "",
+              "link": "",
+              "iri": ""
+            },
+            {
+              "tag": "\"Taylor-Couette flow\"",
+              "meaning": "viscous fluid confined in the gap between two rotating cylinders of different radii and angular velocities",
+              "term": "Taylor–Couette flow",
+              "vocabulary": "mathmoddb",
+              "link": "https://terminology.tib.eu/ts/ontologies/mathmoddb/terms?iri=https%3A%2F%2Fportal.mardi4nfdi.de%2Fentity%2FQ6830614",
+              "iri": "https://portal.mardi4nfdi.de/entity/Q6830614"
+            },
+            {
+              "tag": "\"rotating cylinders\"",
+              "meaning": "computational domain in between the (rotating) cylinders",
+              "term": "rotating cylinders domain",
+              "vocabulary": "mathmoddb",
+              "link": "https://terminology.tib.eu/ts/ontologies/mathmoddb/terms?iri=https%3A%2F%2Fportal.mardi4nfdi.de%2Fentity%2FQ6830617",
+              "iri": "https://portal.mardi4nfdi.de/entity/Q6830617"
+            },
+            {
+              "tag": "\"analytical solution\"",
+              "meaning": "solution to a mathematical problem as a closed-form expression",
+              "term": "analytical solution",
+              "vocabulary": "mathmoddb",
+              "link": "https://terminology.tib.eu/ts/ontologies/mathmoddb/terms?iri=https%3A%2F%2Fportal.mardi4nfdi.de%2Fentity%2FQ6775641",
+              "iri": "https://portal.mardi4nfdi.de/entity/Q6775641"
+            },
+            {
+              "tag": "\"verification\"",
+              "meaning": "",
+              "term": "verification",
+              "vocabulary": "SWEET",
+              "link": "https://terminology.tib.eu/ts/ontologies/sweet/terms?iri=http%3A%2F%2Fsweetontology.net%2FreprDataServiceValidation%2FVerification",
+              "iri": "http://sweetontology.net/reprDataServiceValidation/Verification"
             }
           ],
           "geometry_caption": "Computational domain: 2D annular cross-section between two concentric cylinders (r0 = 1 m, r1 = 2 m).",
@@ -524,7 +576,77 @@
           "configuration_notes": "Each level doubles the radial cells (20, 40, 80) and the angular cells (80, 160, 320). The mesh is built with blockMesh from 4 blocks, each with cells_angular/4 angular cells, and the radial cells are graded with a factor of 1.1.",
           "_reviewed": [
             "keywords"
-          ]
+          ],
+          "publication": {
+            "label": "Taylor, G. I. (1923) Stability of a Viscous Liquid Contained between Two Rotating Cylinders. Philosophical Transactions of the Royal Society A, 223, 289-343.",
+            "id": "https://doi.org/10.1098/rsta.1923.0008"
+          },
+          "wikipedia_article": "https://en.wikipedia.org/wiki/Taylor%E2%80%93Couette_flow",
+          "_lookup": {
+            "wikipedia_article": {
+              "source": "Wikipedia",
+              "title": "Taylor–Couette flow"
+            },
+            "geometry_figure": {
+              "source": "Wikimedia Commons",
+              "file": "File:CouetteTaylorSystem.svg",
+              "article": "Taylor–Couette flow",
+              "score": 6.0
+            },
+            "geometry_image_source": {
+              "source": "Wikimedia Commons",
+              "file": "File:CouetteTaylorSystem.svg",
+              "article": "Taylor–Couette flow",
+              "score": 6.0
+            },
+            "geometry_image_credit": {
+              "source": "Wikimedia Commons",
+              "file": "File:CouetteTaylorSystem.svg",
+              "article": "Taylor–Couette flow",
+              "score": 6.0
+            },
+            "geometry_image": {
+              "source": "Wikimedia Commons",
+              "file": "File:CouetteTaylorSystem.svg",
+              "article": "Taylor–Couette flow",
+              "score": 6.0
+            },
+            "geometry_image_page": {
+              "source": "Wikimedia Commons",
+              "file": "File:CouetteTaylorSystem.svg",
+              "article": "Taylor–Couette flow",
+              "score": 6.0
+            },
+            "geometry_image_author": {
+              "source": "Wikimedia Commons",
+              "file": "File:CouetteTaylorSystem.svg",
+              "article": "Taylor–Couette flow",
+              "score": 6.0
+            },
+            "geometry_image_license": {
+              "source": "Wikimedia Commons",
+              "file": "File:CouetteTaylorSystem.svg",
+              "article": "Taylor–Couette flow",
+              "score": 6.0
+            },
+            "geometry_image_license_url": {
+              "source": "Wikimedia Commons",
+              "file": "File:CouetteTaylorSystem.svg",
+              "article": "Taylor–Couette flow",
+              "score": 6.0
+            },
+            "tag_meanings": {
+              "source": "TIB Terminology Service",
+              "matched": "8 of 15 tags"
+            }
+          },
+          "geometry_image_source": "wikimedia",
+          "geometry_image_credit": "File:CouetteTaylorSystem.svg on Wikimedia Commons",
+          "geometry_image": "https://upload.wikimedia.org/wikipedia/commons/3/3d/CouetteTaylorSystem.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+          "geometry_image_page": "https://commons.wikimedia.org/wiki/File:CouetteTaylorSystem.svg",
+          "geometry_image_author": "X4or . Vectorized by Magasjukur2",
+          "geometry_image_license": "CC BY-SA 3.0",
+          "geometry_image_license_url": "https://creativecommons.org/licenses/by-sa/3.0"
         },
         "runFields": [
           "published",
