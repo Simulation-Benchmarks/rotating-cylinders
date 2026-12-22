@@ -65,7 +65,7 @@
         ]
       },
       "confidence": 0.6,
-      "explanation": "Two radial segments (split at mid radius), each using cells_radial, matching the template's two-zone pattern."
+      "explanation": "Two radial segments each with cells_radial cells (template 80 80 vs example 20 is a scaled mesh, but zones share the radial count)."
     },
     {
       "input": "Grid.Cells1",
@@ -114,8 +114,8 @@
           ]
         ]
       },
-      "confidence": 0.85,
-      "explanation": "Grading mirrored in the second radial zone."
+      "confidence": 0.9,
+      "explanation": "Grading mirrored in second segment."
     },
     {
       "input": "Grid.Grading1",
@@ -167,7 +167,7 @@
         ]
       },
       "confidence": 0.9,
-      "explanation": "Radii list from inner to mid to outer radius."
+      "explanation": "Inner radius, midpoint, outer radius."
     },
     {
       "input": "Grid.Angular1",
@@ -191,7 +191,7 @@
         ]
       },
       "confidence": 0.8,
-      "explanation": "Full 0-360 degree range is fixed, not a benchmark parameter."
+      "explanation": "Full 0-360 degree extent is fixed, not a benchmark parameter."
     },
     {
       "input": "Problem.Name",
@@ -211,7 +211,7 @@
         ]
       },
       "confidence": 0.95,
-      "explanation": "Output name, not determined by benchmark parameters."
+      "explanation": "Output name is not determined by a benchmark parameter."
     },
     {
       "input": "Problem.Omega1",
@@ -233,7 +233,7 @@
           ]
         ]
       },
-      "confidence": 0.98,
+      "confidence": 0.97,
       "explanation": "Inner cylinder angular velocity in rad/s."
     },
     {
@@ -256,48 +256,8 @@
           ]
         ]
       },
-      "confidence": 0.98,
+      "confidence": 0.97,
       "explanation": "Outer cylinder angular velocity in rad/s."
-    },
-    {
-      "input": "Problem.EnableGravity",
-      "section": "Problem",
-      "key": "EnableGravity",
-      "expression": null,
-      "template_value": "false",
-      "location": {
-        "file": "params.input",
-        "line": 13,
-        "column": 17,
-        "token_spans": [
-          [
-            17,
-            22
-          ]
-        ]
-      },
-      "confidence": 0.95,
-      "explanation": "Physics switch not varied by the benchmark."
-    },
-    {
-      "input": "Problem.EnableInertiaTerms",
-      "section": "Problem",
-      "key": "EnableInertiaTerms",
-      "expression": null,
-      "template_value": "true",
-      "location": {
-        "file": "params.input",
-        "line": 14,
-        "column": 22,
-        "token_spans": [
-          [
-            22,
-            26
-          ]
-        ]
-      },
-      "confidence": 0.95,
-      "explanation": "Physics switch not varied by the benchmark."
     }
   ],
   "unused_benchmark_parameters": [],
@@ -332,7 +292,7 @@
       ]
     },
     "summary": [
-      "Mapping: 6/11 DuMux input(s) set from the benchmark parameters.",
+      "Mapping: 6/9 DuMux input(s) set from the benchmark parameters.",
       "  ✓ all expressions evaluate for the 3 configuration(s)"
     ]
   }

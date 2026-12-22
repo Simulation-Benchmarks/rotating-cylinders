@@ -454,6 +454,10 @@
             "configuration_notes": {
               "confidence": 0.8,
               "explanation": "From the numerical parameters and the Snakefile (ntheta = cells_angular // 4, grading g)."
+            },
+            "geometry_drawing": {
+              "confidence": 0.85,
+              "explanation": "The only change is the outer note, which now reads 'outer cylinder, \\omega_2 = 0 rad/s, no-slip' and no longer uses the word 'wall', which the metadata does not use. The inner note also uses only 'inner cylinder, no-slip'. The geometry is otherwise as before: an annulus from r0 = 1 m to r1 = 2 m, the inner rotation \\omega_1 = 100 rad/s, and the outer cylinder at rest with \\omega_2 = 0 rad/s."
             }
           },
           "tag_meanings": [
@@ -583,70 +587,169 @@
           },
           "wikipedia_article": "https://en.wikipedia.org/wiki/Taylor%E2%80%93Couette_flow",
           "_lookup": {
-            "wikipedia_article": {
-              "source": "Wikipedia",
-              "title": "Taylor–Couette flow"
-            },
             "geometry_figure": {
-              "source": "Wikimedia Commons",
-              "file": "File:CouetteTaylorSystem.svg",
-              "article": "Taylor–Couette flow",
-              "score": 6.0
+              "source": "drawing from the metadata",
+              "file": "a drawing from the metadata",
+              "score": 1.0,
+              "checked": "r0 = 1 m, r1 = 2 m"
             },
             "geometry_image_source": {
-              "source": "Wikimedia Commons",
-              "file": "File:CouetteTaylorSystem.svg",
-              "article": "Taylor–Couette flow",
-              "score": 6.0
+              "source": "drawing from the metadata",
+              "file": "a drawing from the metadata",
+              "score": 1.0,
+              "checked": "r0 = 1 m, r1 = 2 m"
             },
             "geometry_image_credit": {
-              "source": "Wikimedia Commons",
-              "file": "File:CouetteTaylorSystem.svg",
-              "article": "Taylor–Couette flow",
-              "score": 6.0
+              "source": "drawing from the metadata",
+              "file": "a drawing from the metadata",
+              "score": 1.0,
+              "checked": "r0 = 1 m, r1 = 2 m"
             },
             "geometry_image": {
-              "source": "Wikimedia Commons",
-              "file": "File:CouetteTaylorSystem.svg",
-              "article": "Taylor–Couette flow",
-              "score": 6.0
+              "source": "drawing from the metadata",
+              "file": "a drawing from the metadata",
+              "score": 1.0,
+              "checked": "r0 = 1 m, r1 = 2 m"
             },
             "geometry_image_page": {
-              "source": "Wikimedia Commons",
-              "file": "File:CouetteTaylorSystem.svg",
-              "article": "Taylor–Couette flow",
-              "score": 6.0
+              "source": "drawing from the metadata",
+              "file": "a drawing from the metadata",
+              "score": 1.0,
+              "checked": "r0 = 1 m, r1 = 2 m"
             },
             "geometry_image_author": {
-              "source": "Wikimedia Commons",
-              "file": "File:CouetteTaylorSystem.svg",
-              "article": "Taylor–Couette flow",
-              "score": 6.0
+              "source": "drawing from the metadata",
+              "file": "a drawing from the metadata",
+              "score": 1.0,
+              "checked": "r0 = 1 m, r1 = 2 m"
             },
             "geometry_image_license": {
-              "source": "Wikimedia Commons",
-              "file": "File:CouetteTaylorSystem.svg",
-              "article": "Taylor–Couette flow",
-              "score": 6.0
+              "source": "drawing from the metadata",
+              "file": "a drawing from the metadata",
+              "score": 1.0,
+              "checked": "r0 = 1 m, r1 = 2 m"
             },
             "geometry_image_license_url": {
-              "source": "Wikimedia Commons",
-              "file": "File:CouetteTaylorSystem.svg",
-              "article": "Taylor–Couette flow",
-              "score": 6.0
+              "source": "drawing from the metadata",
+              "file": "a drawing from the metadata",
+              "score": 1.0,
+              "checked": "r0 = 1 m, r1 = 2 m"
             },
             "tag_meanings": {
               "source": "TIB Terminology Service",
               "matched": "8 of 15 tags"
+            },
+            "wikipedia_article": {
+              "source": "Wikipedia",
+              "title": "Taylor–Couette flow"
             }
           },
-          "geometry_image_source": "wikimedia",
-          "geometry_image_credit": "File:CouetteTaylorSystem.svg on Wikimedia Commons",
-          "geometry_image": "https://upload.wikimedia.org/wikipedia/commons/3/3d/CouetteTaylorSystem.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
-          "geometry_image_page": "https://commons.wikimedia.org/wiki/File:CouetteTaylorSystem.svg",
-          "geometry_image_author": "X4or . Vectorized by Magasjukur2",
-          "geometry_image_license": "CC BY-SA 3.0",
-          "geometry_image_license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+          "geometry_image_source": "drawing",
+          "geometry_image_credit": "Drawn by benchmantic from the benchmark's metadata",
+          "geometry_image": "‹Geometry picture: original›",
+          "geometry_image_page": "‹Geometry picture: source page›",
+          "geometry_image_author": "‹Geometry picture: author›",
+          "geometry_image_license": "CC-BY-4.0",
+          "geometry_image_license_url": "‹Geometry picture: license link›",
+          "geometry_drawing": {
+            "title": "Taylor-Couette flow: annulus between two rotating cylinders",
+            "elements": [
+              {
+                "type": "region",
+                "shape": "ring",
+                "center": [
+                  0,
+                  0
+                ],
+                "r_inner": 1,
+                "r_outer": 2,
+                "material": "fluid",
+                "label": "fluid"
+              },
+              {
+                "type": "mesh",
+                "center": [
+                  0,
+                  0
+                ],
+                "r_inner": 1,
+                "r_outer": 2,
+                "radial": 4,
+                "angular": 16
+              },
+              {
+                "type": "boundary",
+                "center": [
+                  0,
+                  0
+                ],
+                "r": 1,
+                "start": 0,
+                "end": 360,
+                "style": "wall"
+              },
+              {
+                "type": "boundary",
+                "center": [
+                  0,
+                  0
+                ],
+                "r": 2,
+                "start": 0,
+                "end": 360,
+                "style": "wall"
+              },
+              {
+                "type": "rotation",
+                "center": [
+                  0,
+                  0
+                ],
+                "r": 0.6,
+                "angle": 90,
+                "direction": "ccw",
+                "label": "\\omega_1 = 100 rad/s"
+              },
+              {
+                "type": "radius",
+                "center": [
+                  0,
+                  0
+                ],
+                "r": 1,
+                "angle": 270,
+                "label": "r0 = 1 m"
+              },
+              {
+                "type": "radius",
+                "center": [
+                  0,
+                  0
+                ],
+                "r": 2,
+                "angle": 30,
+                "label": "r1 = 2 m"
+              },
+              {
+                "type": "note",
+                "at": [
+                  0,
+                  0.05
+                ],
+                "text": "inner cylinder, no-slip",
+                "anchor": "middle"
+              },
+              {
+                "type": "note",
+                "at": [
+                  0,
+                  -2.35
+                ],
+                "text": "outer cylinder, \\omega_2 = 0 rad/s, no-slip",
+                "anchor": "middle"
+              }
+            ]
+          }
         },
         "runFields": [
           "published",
