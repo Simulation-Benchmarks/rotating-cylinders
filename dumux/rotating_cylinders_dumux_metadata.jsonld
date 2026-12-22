@@ -172,47 +172,47 @@
             "software_repository": "https://git.iws.uni-stuttgart.de/dumux-repositories/dumux",
             "language": "C++",
             "container": "git.iws.uni-stuttgart.de:4567/benchmarks/rotating-cylinders:3.1",
-            "environment": "Docker image (rotating-cylinders:3.1) with DUNE 2.10 modules (common, geometry, grid, istl, localfunctions, uggrid) and DuMux, run via Snakemake",
+            "environment": "Docker image (benchmarks/rotating-cylinders:3.1) with DuMux and DUNE 2.10 modules (common, geometry, grid, localfunctions, istl, uggrid), workflow run with Snakemake.",
             "workflow": "Snakemake · dumux/Snakefile",
-            "discretization": "Coupled CVFE/finite volume: face-centered diamond scheme for momentum and cell-centered TPFA finite volumes for mass",
-            "element_family": "Face-centered diamond (fcdiamond, CVFE) for velocity; cell-centered TPFA for pressure",
-            "cell_type": "Quadrilaterals (UGGrid 2D, cake grid of the annulus built from 4 blocks)",
-            "solver": "Newton with a GMRES linear solver and a triangular block AMG preconditioner (Stokes solver)",
+            "discretization": "Monolithic coupled finite volume / CVFE scheme: face-centered diamond scheme for momentum, cell-centered two-point flux approximation for mass.",
+            "element_family": "Face-centered diamond (FCDiamond) velocity dofs on faces, cell-centered TPFA pressure",
+            "cell_type": "quadrilaterals (annular sectors from the cake grid, UGGrid 2D)",
+            "solver": "Multidomain Newton, direct linear solver (UMFPack)",
             "nonlinear_solver": "Newton, fully coupled multidomain, numerical Jacobian",
-            "linear_solver": "GMRES (restart 500, residual reduction 1e-10) with a triangular block preconditioner using AMG; UMFPack direct solver in the default code path",
-            "stopping_rule": "Newton stops when the absolute residual is below 4e-6; linear solver residual reduction 1e-10",
+            "linear_solver": "UMFPack direct solver (the GMRES with triangular AMG preconditioner in params.input is only used if LinearSolver.UseIterativeSolver is true)",
+            "stopping_rule": "Newton stops when the absolute residual is below 4e-6 (at least one step).",
             "settings": [
-              {
-                "aspect": "Convective flux upwind weight",
-                "value": "0.5"
-              },
               {
                 "aspect": "Inertia terms",
                 "value": "enabled (Navier-Stokes)"
-              },
-              {
-                "aspect": "Gravity",
-                "value": "disabled"
               },
               {
                 "aspect": "Velocity gradient",
                 "value": "unsymmetrized"
               },
               {
-                "aspect": "Fluid density and dynamic viscosity",
-                "value": "1 kg/m^3 and 1 Pa s"
+                "aspect": "Upwind weight",
+                "value": "0.5"
               },
               {
-                "aspect": "Radial grading",
-                "value": "1.1 / -1.1 over two radial blocks"
+                "aspect": "Fluid density / dynamic viscosity",
+                "value": "1 kg/m^3 / 1 Pa s"
+              },
+              {
+                "aspect": "Gravity",
+                "value": "disabled"
+              },
+              {
+                "aspect": "Radial grid grading",
+                "value": "1.1 / -1.1 in two radial blocks"
               },
               {
                 "aspect": "Boundary conditions",
-                "value": "Dirichlet velocity from analytical solution; Neumann mass flux"
+                "value": "Dirichlet analytical velocity; Neumann mass flux from boundary velocity"
               },
               {
-                "aspect": "Pressure reference",
-                "value": "shifted to the analytical value at the first cell centre"
+                "aspect": "Pressure level",
+                "value": "shifted to the exact value at the first cell centre"
               }
             ],
             "implementation_type": "core simulator",
@@ -256,8 +256,8 @@
             },
             "_ai": {
               "software_version": {
-                "confidence": 0.4,
-                "explanation": "The container tag says 3.1, which is probably a truncated 3.11; the code uses the DUNE 2.10 releases and the new CVFE Navier-Stokes models, which fit DuMux 3.11."
+                "confidence": 0.35,
+                "explanation": "Inferred from the DUNE 2.10 release branches; the CVFE Navier-Stokes models are in recent DuMux releases."
               },
               "software_url": {
                 "confidence": 0.95,
@@ -268,48 +268,48 @@
                 "explanation": "Official DuMux repository."
               },
               "language": {
-                "confidence": 0.95,
-                "explanation": "The benchmark is implemented in main.cc, problem.hh and properties.hh; post-processing is in Python."
+                "confidence": 0.97,
+                "explanation": "main.cc, problem.hh and properties.hh are C++; post-processing is in Python."
               },
               "environment": {
-                "confidence": 0.6,
-                "explanation": "Taken from the container name and dependency list."
+                "confidence": 0.7,
+                "explanation": "From the container and dependency list."
               },
               "discretization": {
                 "confidence": 0.85,
-                "explanation": "Type tags RotatingCylindersTestMomentumDiamond and RotatingCylindersTestMassTpfa in properties.hh and CMakeLists.txt."
+                "explanation": "TTag RotatingCylindersTestMomentumDiamond and MassTpfa in CMakeLists/properties.hh."
               },
               "element_family": {
-                "confidence": 0.85,
-                "explanation": "Default type tags in properties.hh."
+                "confidence": 0.8,
+                "explanation": "Defined by the model type tags used."
               },
               "cell_type": {
                 "confidence": 0.6,
-                "explanation": "CakeGridManager on UGGrid<2> with radial and angular cell counts; the cells are most likely quadrilaterals."
+                "explanation": "CakeGridManager with Dune::UGGrid<2>; cell shape assumed."
               },
               "solver": {
-                "confidence": 0.65,
-                "explanation": "params.input sets LinearSolver Type=gmres with Preconditioner Mode=Triangular. main.cc uses UMFPack by default unless LinearSolver.UseIterativeSolver is set, which params.input does not set."
+                "confidence": 0.75,
+                "explanation": "UseIterativeSolver defaults to false in main.cc, so UMFPack is used."
               },
               "nonlinear_solver": {
-                "confidence": 0.85,
-                "explanation": "MultiDomainNewtonSolver with DiffMethod::numeric in main.cc."
+                "confidence": 0.9,
+                "explanation": "MultiDomainNewtonSolver with DiffMethod::numeric."
               },
               "linear_solver": {
-                "confidence": 0.55,
-                "explanation": "params.input LinearSolver section; main.cc chooses UMFPack when UseIterativeSolver is false or unset."
+                "confidence": 0.7,
+                "explanation": "Branch logic in main.cc."
               },
               "stopping_rule": {
                 "confidence": 0.85,
-                "explanation": "Newton.MaxAbsoluteResidual = 4e-6 and LinearSolver.ResidualReduction = 1e-10 in params.input."
+                "explanation": "Newton.MaxAbsoluteResidual = 4e-6, MinSteps = 1."
               },
               "settings": {
                 "confidence": 0.85,
                 "explanation": "Taken from params.input, problem.hh and main.cc."
               },
               "implementation_type": {
-                "confidence": 0.75,
-                "explanation": "The test lives in the DuMux test suite (test_ff_navierstokes_rotatingcylinders, SPDX DuMux Project contributors)."
+                "confidence": 0.55,
+                "explanation": "The test mirrors DuMux's own test_ff_navierstokes_rotatingcylinders in its test suite."
               }
             }
           }

@@ -109,8 +109,8 @@
           ]
         ]
       },
-      "confidence": 0.85,
-      "explanation": "Radial cell count; the grading has two halves within the block, so nr is the total radial cells."
+      "confidence": 0.9,
+      "explanation": "Radial cell count per block (each half-grading uses 0.5 of the cells, so nr is the full radial count)."
     },
     {
       "input": "system/blockMeshDict.template:geom/ntheta",
@@ -133,8 +133,8 @@
           ]
         ]
       },
-      "confidence": 0.8,
-      "explanation": "Mesh is made of 4 azimuthal blocks, so each block gets a quarter of the angular cells."
+      "confidence": 0.85,
+      "explanation": "Mesh has 4 azimuthal blocks, so cells per block is a quarter of the angular total."
     },
     {
       "input": "system/blockMeshDict.template:geom/g",
@@ -157,7 +157,7 @@
           ]
         ]
       },
-      "confidence": 0.92,
+      "confidence": 0.93,
       "explanation": "Grading ratio maps directly."
     },
     {
@@ -182,7 +182,7 @@
         ]
       },
       "confidence": 0.6,
-      "explanation": "The MRF zone rotates with the inner cylinder angular velocity."
+      "explanation": "MRF zone rotates with the inner cylinder angular velocity."
     }
   ],
   "unused_benchmark_parameters": [

@@ -162,45 +162,49 @@
             "software_version": "v2412",
             "software_url": "https://www.openfoam.com",
             "software_repository": "https://develop.openfoam.com/Development/openfoam",
-            "language": "OpenFOAM dictionary case files with Snakemake (Python) workflow and Python post-processing",
+            "language": "OpenFOAM case dictionaries with Python and Snakemake workflow",
             "container": "opencfd/openfoam-run:2412",
-            "environment": "Docker image opencfd/openfoam-run:2412 run through Singularity by a Snakemake workflow (conda environment with snakemake and semantic-benchmark).",
+            "environment": "Docker image opencfd/openfoam-run:2412, run via Snakemake with Singularity/Apptainer",
             "workflow": "Snakemake · openfoam/Snakefile",
-            "discretization": "Cell-centred finite volume method, SIMPLE pressure-velocity coupling",
-            "element_family": "Collocated finite-volume schemes (second-order linear/linearUpwind, typical)",
-            "cell_type": "Hexahedral (quadrilateral in 2D) cells from blockMesh, 4 azimuthal blocks, one cell thick",
-            "solver": "simpleFoam (SIMPLE algorithm) with MRF; iterative linear solvers (typically GAMG for p)",
-            "nonlinear_solver": "SIMPLE segregated iteration",
-            "linear_solver": "Not shown (typically GAMG for pressure, smoothSolver for velocity)",
-            "stopping_rule": "Runs to a maximum of 10000 iterations or until the residual control is met",
+            "discretization": "Cell-centred finite volumes on a collocated grid, SIMPLE pressure-velocity coupling",
+            "element_family": "Collocated finite-volume scheme (simpleFoam, SIMPLE algorithm, MRF zone)",
+            "cell_type": "Hexahedra (one cell layer in z, quadrilaterals in the plane), built with blockMesh",
+            "solver": "simpleFoam (steady SIMPLE), segregated linear solvers",
+            "nonlinear_solver": "SIMPLE iteration (segregated, outer iterations)",
+            "linear_solver": "Not shown in the provided files (OpenFOAM default fvSolution solvers, e.g. GAMG for pressure)",
+            "stopping_rule": "Runs up to 10000 iterations (output directory 10000), possibly stopping earlier on residual control",
             "settings": [
               {
                 "aspect": "Solver",
-                "value": "simpleFoam (steady, incompressible)"
+                "value": "simpleFoam"
               },
               {
-                "aspect": "Rotation",
-                "value": "MRF zone with omega = angular_velocity_inner_cylinder"
+                "aspect": "Rotation treatment",
+                "value": "MRF zone with omega = inner cylinder angular velocity (constant/MRFProperties)"
               },
               {
-                "aspect": "Mesh",
-                "value": "blockMesh, 4 azimuthal blocks, radial grading 1.1"
+                "aspect": "Mesh grading",
+                "value": "1.1 in the radial direction, two graded halves within the block"
+              },
+              {
+                "aspect": "Angular blocks",
+                "value": "4 blocks, each with cells_angular/4 cells"
               },
               {
                 "aspect": "Pressure",
-                "value": "Kinematic, shifted at cell 0 for the error"
+                "value": "Compared as kinematic pressure after an offset in the first cell"
               }
             ],
             "implementation_type": "third-party add-on",
             "dependencies": [
-              "OpenFOAM v2412",
+              "OpenFOAM v2412 (opencfd/openfoam-run:2412)",
               "Snakemake",
               "Singularity/Apptainer",
               "Python 3",
               "NumPy",
+              "semantic-benchmark",
               "pandas",
-              "matplotlib",
-              "semantic-benchmark"
+              "matplotlib"
             ],
             "input_mapping": "rotating_cylinders_mapping.json",
             "authors": [
@@ -244,7 +248,7 @@
             "_ai": {
               "software_version": {
                 "confidence": 0.9,
-                "explanation": "Container opencfd/openfoam-run:2412 (OpenFOAM v2412)."
+                "explanation": "Container opencfd/openfoam-run:2412 and the default software_version in the Snakefile."
               },
               "software_url": {
                 "confidence": 0.9,
@@ -252,55 +256,55 @@
               },
               "software_repository": {
                 "confidence": 0.85,
-                "explanation": "Official OpenFOAM (ESI/OpenCFD) source repository."
+                "explanation": "Official OpenFOAM (ESI) source repository."
               },
               "language": {
-                "confidence": 0.7,
-                "explanation": "The case is configured through dictionaries; the workflow and error computation are in Python."
+                "confidence": 0.6,
+                "explanation": "Case files and blockMeshDict template, Snakemake workflow and Python error script."
               },
               "environment": {
                 "confidence": 0.9,
-                "explanation": "From the Snakefile, run_benchmark.py and the environment files."
+                "explanation": "Snakefile container and the --use-singularity option."
               },
               "discretization": {
-                "confidence": 0.85,
-                "explanation": "simpleFoam is the steady incompressible finite-volume solver."
+                "confidence": 0.8,
+                "explanation": "simpleFoam is used (log.simpleFoam)."
               },
               "element_family": {
-                "confidence": 0.3,
-                "explanation": "fvSchemes was not shown; this is a typical choice."
+                "confidence": 0.5,
+                "explanation": "The fvSchemes file is not shown."
               },
               "cell_type": {
                 "confidence": 0.8,
-                "explanation": "blockMeshDict with radial grading and quarter angular cell counts per block."
+                "explanation": "Structured annular mesh from blockMeshDict with four azimuthal blocks."
               },
               "solver": {
-                "confidence": 0.5,
-                "explanation": "log.simpleFoam is produced; the linear solver settings were not shown."
+                "confidence": 0.6,
+                "explanation": "log.simpleFoam; the linear solver settings are not shown."
               },
               "nonlinear_solver": {
                 "confidence": 0.7,
-                "explanation": "simpleFoam uses the SIMPLE algorithm."
+                "explanation": "simpleFoam has no Newton solver."
               },
               "linear_solver": {
-                "confidence": 0.3,
-                "explanation": "fvSolution was not shown."
+                "confidence": 0.25,
+                "explanation": "fvSolution is not part of the input."
               },
               "stopping_rule": {
                 "confidence": 0.4,
-                "explanation": "The output directory 10000 suggests an end time of 10000 iterations."
+                "explanation": "The Snakefile expects the output directory 10000."
               },
               "settings": {
                 "confidence": 0.6,
-                "explanation": "From the Snakefile and mapping file."
+                "explanation": "From the Snakefile, mapping file and error script."
               },
               "implementation_type": {
-                "confidence": 0.6,
-                "explanation": "The benchmark is written by the platform's authors, not by the OpenFOAM developers."
+                "confidence": 0.65,
+                "explanation": "The benchmark is written outside the OpenFOAM project by the benchmark authors."
               },
               "dependencies": {
-                "confidence": 0.8,
-                "explanation": "From the environment files, Snakefile and scripts."
+                "confidence": 0.75,
+                "explanation": "From environment_benchmarks.yml, requirements.txt, the Snakefile and the error script."
               }
             }
           }

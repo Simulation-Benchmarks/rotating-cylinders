@@ -65,7 +65,7 @@
         ]
       },
       "confidence": 0.6,
-      "explanation": "Two radial segments each with cells_radial cells (template 80 80 vs example 20 is a scaled mesh, but zones share the radial count)."
+      "explanation": "Two radial segments sharing the radial cell count, as in the template '80 80'."
     },
     {
       "input": "Grid.Cells1",
@@ -87,7 +87,7 @@
           ]
         ]
       },
-      "confidence": 0.9,
+      "confidence": 0.95,
       "explanation": "Angular cell count maps directly."
     },
     {
@@ -114,8 +114,8 @@
           ]
         ]
       },
-      "confidence": 0.9,
-      "explanation": "Grading mirrored in second segment."
+      "confidence": 0.85,
+      "explanation": "Grading mirrored in the second radial segment."
     },
     {
       "input": "Grid.Grading1",
@@ -134,8 +134,8 @@
           ]
         ]
       },
-      "confidence": 0.8,
-      "explanation": "Uniform angular grading is not varied by the benchmark."
+      "confidence": 0.7,
+      "explanation": "Angular grading is uniform (1.0) and not varied by the benchmark."
     },
     {
       "input": "Grid.Radial0",
@@ -167,7 +167,7 @@
         ]
       },
       "confidence": 0.9,
-      "explanation": "Inner radius, midpoint, outer radius."
+      "explanation": "Radial coordinates: inner radius, midpoint separating the two segments, outer radius."
     },
     {
       "input": "Grid.Angular1",
@@ -191,7 +191,7 @@
         ]
       },
       "confidence": 0.8,
-      "explanation": "Full 0-360 degree extent is fixed, not a benchmark parameter."
+      "explanation": "Full circle 0 to 360 degrees is not a benchmark parameter."
     },
     {
       "input": "Problem.Name",
@@ -211,7 +211,7 @@
         ]
       },
       "confidence": 0.95,
-      "explanation": "Output name is not determined by a benchmark parameter."
+      "explanation": "Output name, not determined by benchmark parameters."
     },
     {
       "input": "Problem.Omega1",
@@ -233,8 +233,8 @@
           ]
         ]
       },
-      "confidence": 0.97,
-      "explanation": "Inner cylinder angular velocity in rad/s."
+      "confidence": 0.98,
+      "explanation": "Inner cylinder angular velocity, same unit."
     },
     {
       "input": "Problem.Omega2",
@@ -256,8 +256,8 @@
           ]
         ]
       },
-      "confidence": 0.97,
-      "explanation": "Outer cylinder angular velocity in rad/s."
+      "confidence": 0.98,
+      "explanation": "Outer cylinder angular velocity, same unit."
     }
   ],
   "unused_benchmark_parameters": [],
