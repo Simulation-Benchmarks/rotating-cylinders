@@ -68,6 +68,10 @@ jobs:
           name: ${{ inputs.benchmark_artifact_name }}
           path: downloaded-benchmark
 
+      - name: Check OpenFOAM metrics against analytical samples
+        shell: bash -l {0}
+        run: python -m unittest discover -s tests -p test_openfoam_metrics.py
+
       - name: Verify benchmark resources
         shell: bash -l {0}
         run: test -f "${GITHUB_WORKSPACE}/${EXAMPLE_BENCHMARK_FILE}"
